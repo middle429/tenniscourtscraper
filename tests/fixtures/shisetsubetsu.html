@@ -1,0 +1,696 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html><head lang="ja"><title>
+	施設別空き状況
+</title><meta content="True" name="vs_showGrid"><meta content="Microsoft Visual Studio 7.0" name="GENERATOR"><meta content="C#" name="CODE_LANGUAGE"><meta content="JavaScript" name="vs_defaultClientScript"><meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema"><meta name="viewport" content="width=1280"><meta http-equiv="content-language" content="ja"><link href="App_Themes/Basic/StyleSheet.css" type="text/css" rel="stylesheet"><link href="/ichihara/Web/WebResource.axd?d=9yALiznzRo9gLan8sV_AvoS6uA4Uw_8jfrRMQIlc7qcRQMYQxQAUcRefrgFvTfK6Qc6Gq35cgX9A8oEaIcKKGoEHprSZGI6qY2Ql3YtfT0EY8MdbsW-7_tfokcw4FRqUVRt20aR3YXERqVpM4TDBaTfr0ME1&amp;t=635755223180000000" type="text/css" rel="stylesheet"><link rel="stylesheet" type="text/css" href="https://www2.pf489.com/ichihara/web/eGRStyle.css"><link rel="stylesheet" type="text/css" href="https://www2.pf489.com/ichihara/web/RoundedStyle.css"></head>
+	<body onload="InitFocusLinkButton()" bgcolor="#ffffff">
+		<form name="Form1" method="post" action="Wg_ShisetsubetsuAkiJoukyou.aspx" id="Form1" lang="ja">
+<div>
+<input type="hidden" name="h_SelectedCnt" id="h_SelectedCnt" value="0">
+<input type="hidden" name="h_SelectedMax" id="h_SelectedMax" value="20">
+<input type="hidden" name="h_SelectedMaxAlert" id="h_SelectedMaxAlert" value="選択は20件までしかできません。">
+<input type="hidden" name="tsManager_HiddenField" id="tsManager_HiddenField" value=";;AjaxControlToolkit, Version=1.0.20229.20821, Culture=neutral, PublicKeyToken=28f01b0e84b6d53e:ja-JP:2a96163e-73cb-4a2c-a93c-c62f3b5caf83:865923e8:9b7907bc:411fea1c:e7c87f07:91bd373d:bbfda34c:30a78ec5:9349f837:d4245214">
+<input type="hidden" name="h_StringSelect" id="h_StringSelect" value="選択">
+<input type="hidden" name="h_StringTyuusen" id="h_StringTyuusen" value="抽選">
+<input type="hidden" name="h_StringTeiki" id="h_StringTeiki" value="定期">
+<input type="hidden" name="h_GradientButtonFlg" id="h_GradientButtonFlg" value="true">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTExMDAwMTIxNTMPZBYEAgEPFgIeBGxhbmcFAmphZAIDDxYCHwAFAmphFgICBQ8WAh4Fc3R5bGUFC1dJRFRIOjEwMCU7FgJmD2QWBGYPFgIeBWNsYXNzBRB0ZFNpZGVNZW51Tm9ybWFsZAIBD2QWAgIBDxYCHwEFcEJBQ0tHUk9VTkQtUE9TSVRJT046cmlnaHQgYm90dG9tO0JBQ0tHUk9VTkQtQVRUQUNITUVOVDpmaXhlZDtXSURUSDoxMDAlO0JBQ0tHUk9VTkQtUkVQRUFUOm5vLXJlcGVhdDtIRUlHSFQ6MTAwJTsWAmYPZBYCZg9kFgICAQ8WAh8BBWRCQUNLR1JPVU5ELVBPU0lUSU9OOnJpZ2h0IGJvdHRvbTtCQUNLR1JPVU5ELUFUVEFDSE1FTlQ6Zml4ZWQ7V0lEVEg6MTAwJTtCQUNLR1JPVU5ELVJFUEVBVDpuby1yZXBlYXQ7Fg4CBQ9kFg4CAQ8PFgYeCUZvbnRfU2l6ZSgqIlN5c3RlbS5XZWIuVUkuV2ViQ29udHJvbHMuRm9udFVuaXQEMTJwdB4JRm9udF9Cb2xkZx4EXyFTQgKAGGRkAgUPDxYIHgVXaWR0aBsAAAAAAABeQAEAAAAfAygrBAQxMnB0HwRnHwUCgBpkZAILDw8WAh4HVmlzaWJsZWhkZAINDxAPFgIfB2hkZBYBAgFkAg8PDxYCHwdoZGQCEQ8QDxYCHwdoFgIeCE9uQ2hhbmdlBSFpZiAoIURvdWJsZV9DbGlja0NoZWNrKCkpIHJldHVybjtkFgECA2QCEw8WAh8BBQ1kaXNwbGF5Om5vbmU7FgZmD2QWAgIBDw8WAh8HaGRkAgMPZBYCAgEPZBYCZg9kFgICAQ8PFgYfAygrBAQxMHB0HgRUZXh0BQnlhajpgbjmip4fBQKACGRkAgUPZBYCAgEPZBYCZg9kFgQCAw8PFggfCWUeCUJhY2tDb2xvcgpfHgdFbmFibGVkaB8FAghkZAIFDw8WCB8JZR8KCl8fC2gfBQIIZGQCBw8PFgQfAygrBAQxMnB0HwUCgAhkZAIJDw8WBB8DKCsEBDEwcHQfBQKACGRkAgsPDxYCHwdoZGQCDw8PFgIfB2hkZAIRDw8WBB8DKCsEBDEwcHQfBQKACGRkAhMPPCsACQEADxYEHghEYXRhS2V5cxYAHgtfIUl0ZW1Db3VudAICZGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgoFGXVjVGVybVNldHRpbmckYnRuQ2FsZW5kYXIFF3VjVGVybVNldHRpbmckY2JsV2VlayQwBRd1Y1Rlcm1TZXR0aW5nJGNibFdlZWskMQUXdWNUZXJtU2V0dGluZyRjYmxXZWVrJDIFF3VjVGVybVNldHRpbmckY2JsV2VlayQzBRd1Y1Rlcm1TZXR0aW5nJGNibFdlZWskNAUXdWNUZXJtU2V0dGluZyRjYmxXZWVrJDUFF3VjVGVybVNldHRpbmckY2JsV2VlayQ2BRd1Y1Rlcm1TZXR0aW5nJGNibFdlZWskNwUXdWNUZXJtU2V0dGluZyRjYmxXZWVrJDfQjBf6kPCUgmG16FWTkG+kbiW5CA==">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['Form1'];
+if (!theForm) {
+    theForm = document.Form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/ichihara/Web/WebResource.axd?d=DTN2dj_Li6hqFY9D1G_XdFfL_C8_HRX-1Q0F8Xxly-4kZYdS1uc-46AuDzg5cNRvTA_xlOWHu5bzLpfFcbY0bRmNq101&amp;t=639191841418915853" type="text/javascript"></script>
+
+<script language="JavaScript" src="OecButton.js"></script><script language="JavaScript" src="OecBody.js"></script><script language="JavaScript" src="OecLinkButton.js"></script>
+<script language="javascript">
+<!--
+    function lbF(linkButton) {
+        linkButton.style.backgroundColor = 'DarkOrange';
+    }
+    function lbB(linkButton) {
+        linkButton.style.backgroundColor = '';
+    }
+    function SetDefaultLinkColor(linkButton) {
+        linkButton.style.color = '#0000ff';
+    }
+    function SetVisitedLinkColor(linkButton) {
+        linkButton.style.color = '#ff0000';
+    }
+// -->
+</script>
+<script language="JavaScript" src="OecRadioButton.js"></script><script language="JavaScript">var dialog_flg = 0;</script><script language="JavaScript" src="OecBody.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+var __cultureInfo = '{"name":"ja-JP","numberFormat":{"CurrencyDecimalDigits":0,"CurrencyDecimalSeparator":".","IsReadOnly":true,"CurrencyGroupSizes":[3],"NumberGroupSizes":[3],"PercentGroupSizes":[3],"CurrencyGroupSeparator":",","CurrencySymbol":"¥","NaNSymbol":"NaN (非数値)","CurrencyNegativePattern":1,"NumberNegativePattern":1,"PercentPositivePattern":1,"PercentNegativePattern":1,"NegativeInfinitySymbol":"-∞","NegativeSign":"-","NumberDecimalDigits":2,"NumberDecimalSeparator":".","NumberGroupSeparator":",","CurrencyPositivePattern":0,"PositiveInfinitySymbol":"+∞","PositiveSign":"+","PercentDecimalDigits":2,"PercentDecimalSeparator":".","PercentGroupSeparator":",","PercentSymbol":"%","PerMilleSymbol":"‰","NativeDigits":["0","1","2","3","4","5","6","7","8","9"],"DigitSubstitution":1},"dateTimeFormat":{"AMDesignator":"午前","Calendar":{"MinSupportedDateTime":"\/Date(-62135596800000)\/","MaxSupportedDateTime":"\/Date(253402268399999)\/","AlgorithmType":1,"CalendarType":1,"Eras":[1],"TwoDigitYearMax":2029,"IsReadOnly":true},"DateSeparator":"/","FirstDayOfWeek":0,"CalendarWeekRule":0,"FullDateTimePattern":"yyyy\u0027年\u0027M\u0027月\u0027d\u0027日\u0027 H:mm:ss","LongDatePattern":"yyyy\u0027年\u0027M\u0027月\u0027d\u0027日\u0027","LongTimePattern":"H:mm:ss","MonthDayPattern":"M\u0027月\u0027d\u0027日\u0027","PMDesignator":"午後","RFC1123Pattern":"ddd, dd MMM yyyy HH\u0027:\u0027mm\u0027:\u0027ss \u0027GMT\u0027","ShortDatePattern":"yyyy/MM/dd","ShortTimePattern":"H:mm","SortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd\u0027T\u0027HH\u0027:\u0027mm\u0027:\u0027ss","TimeSeparator":":","UniversalSortableDateTimePattern":"yyyy\u0027-\u0027MM\u0027-\u0027dd HH\u0027:\u0027mm\u0027:\u0027ss\u0027Z\u0027","YearMonthPattern":"yyyy\u0027年\u0027M\u0027月\u0027","AbbreviatedDayNames":["日","月","火","水","木","金","土"],"ShortestDayNames":["日","月","火","水","木","金","土"],"DayNames":["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"],"AbbreviatedMonthNames":["1","2","3","4","5","6","7","8","9","10","11","12",""],"MonthNames":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月",""],"IsReadOnly":true,"NativeCalendarName":"西暦 (日本語)","AbbreviatedMonthGenitiveNames":["1","2","3","4","5","6","7","8","9","10","11","12",""],"MonthGenitiveNames":["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月",""]}}';//]]>
+</script>
+
+<script src="/ichihara/Web/ScriptResource.axd?d=AdxoON4f_fvLELgzsgrDv78zumGlksimy2h7-1zU0EnIkFGJkGVxTZ64WwBcwRIO8D-qeoGJvYCu84yKYBk1qMxeKYf4q8D01lDKi-_7SHmOqDRbFx7AuPStI_6HU4zXyPdjcYJjZXkeBdOkJAQYnOzyQdM1&amp;t=639211160302986041" type="text/javascript"></script>
+<script src="/ichihara/Web/ScriptResource.axd?d=e-t2tpE1PGIp2onvujnW-Z3BwbfzsDfjHAq3r0JelXTDuKV_6PKsOrXM7e9nSJY8noAKJ1FXfmWW12jXno2d5G_BXRdZiiYieWdGxCSXKrlnNqZ8BujZAvPmpg8LmjIq6cv0Ckd9u-OwT68gtdvHZUC64t_2D0KnlZZA4gbdJmSFx1Id0&amp;t=639211160302986041" type="text/javascript"></script>
+<script src="/ichihara/web/Wg_ShisetsubetsuAkiJoukyou.aspx?_TSM_HiddenField_=tsManager_HiddenField&amp;_TSM_CombinedScripts_=%3b%3bAjaxControlToolkit%2c+Version%3d1.0.20229.20821%2c+Culture%3dneutral%2c+PublicKeyToken%3d28f01b0e84b6d53e%3aja-JP%3a2a96163e-73cb-4a2c-a93c-c62f3b5caf83%3a865923e8%3a9b7907bc%3a411fea1c%3ae7c87f07%3a91bd373d%3abbfda34c%3a30a78ec5%3a9349f837%3ad4245214" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="B730BC45">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkShisetsu" id="h_dlRepeat_ctl00_tpItem_lnkShisetsu" value="市原緑地運動公園">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261207" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261208" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261208" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261209" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261209" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261210" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261210" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261211" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261212" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261212" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261213" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261213" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261207" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261208" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261208" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261209" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261209" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261210" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261210" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261211" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261212" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261212" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261213" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261213" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261207" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261208" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261208" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261209" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261209" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261210" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261210" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261211" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261212" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261212" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261213" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261213" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261207" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261208" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261208" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261209" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261209" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261210" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261210" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261211" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261212" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261212" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261213" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261213" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_Migrated_lnkPrevSpan" id="h_dlRepeat_ctl00_tpItem_Migrated_lnkPrevSpan" value="&lt; 前の期間を表示">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkBackCenter" id="h_dlRepeat_ctl00_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkNextCenter" id="h_dlRepeat_ctl00_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_Migrated_lnkNextSpan" id="h_dlRepeat_ctl00_tpItem_Migrated_lnkNextSpan" value="次の期間を表示 &gt;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkShisetsu" id="h_dlRepeat_ctl01_tpItem_lnkShisetsu" value="八幡公園">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261207" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261208" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261208" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261209" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261209" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261210" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261210" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261211" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261212" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261212" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261213" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261213" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261207" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261207" value="&amp;nbsp;&amp;nbsp;－&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261208" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261208" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261209" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261209" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261210" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261210" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261211" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261211" value="&amp;nbsp;&amp;nbsp;△&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261212" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261212" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261213" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261213" value="&amp;nbsp;&amp;nbsp;×&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_Migrated_lnkPrevSpan" id="h_dlRepeat_ctl01_tpItem_Migrated_lnkPrevSpan" value="&lt; 前の期間を表示">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkBackCenter" id="h_dlRepeat_ctl01_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkNextCenter" id="h_dlRepeat_ctl01_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_Migrated_lnkNextSpan" id="h_dlRepeat_ctl01_tpItem_Migrated_lnkNextSpan" value="次の期間を表示 &gt;">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEWTQLGtvyJBwK+ya+NDAL9ofEWAsHbkbICAvfWqo8IAsWWldYHAvCq27oJAtqr1P8LAr/CtuoBAqTZmNUHAonw+r8NAu6G3aoDAtOdv5UJAri0oYAPAp3Lg+sEAvTO06cIAu2WoIkHAqWfiMEOAvKdqKUMAtr73XgCo6jHvQsCluHWlQYCoK2YgwUCq62YgwUCqq2YgwUCo62s3g0Coq2s3g0Cpa2s3g0CpK2s3g0ChaG0hAgCkKG0hAgCj6G0hAgCiKHIXwKHochfAoqhyF8CiaHIXwLWtNcyAuG01zIC4LTXMgLZtOuNCQLYtOuNCQLbtOuNCQLatOuNCQK7qPOzAwLGqPOzAwLFqPOzAwK+qIePDAK9qIePDALAqIePDAK/qIePDALYyYy7DQKJu8nwDQLJ5bd4ArHI6fMJAsXnqY4KAo6bx7QMAoebx7QMAoibx7QMAo+b248FApCb248FApGb248FApKb248FAt+u6uIEAtiu6uIEAtmu6uIEAuCu/r0NAuGu/r0NAuKu/r0NAuOu/r0NAsX7qakNAs295L8BAvnq0sUEAqL6htoJAvuA7+wBAqDTgA4C8vT8mAEC8NO1/AW9ANzuYo0ZtJ2+6CkMxHgS5MIFjw==">
+</div>
+      <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('tsManager', document.getElementById('Form1'));
+Sys.WebForms.PageRequestManager.getInstance()._updateControls(['tucTermSetting$updpnlWeek','tucTermSetting$updpnlWeekAll','tucTermSetting$updpnlTime'], ['ucTermSetting$btnWeekAll'], [], 90);
+//]]>
+</script>
+
+		<table style="width: 100%; border-width: 0;"><tbody><tr><td>
+		    
+<div class="HeaderMainDiv">
+  <table id="ucPCHeader_TableHeader" cellspacing="1" cellpadding="1" border="0" width="100%">
+	<tbody><tr class="HeaderMain">
+		<td nowrap="nowrap">
+			  <span id="ucPCHeader_lblTitle1" style="font-size:24pt;font-weight:bold;">市原市</span>
+  			
+			  <span id="ucPCHeader_lblTitle2" style="font-size:14pt;font-weight:bold;">公共施設予約システム</span>
+  			
+			  <span id="ucPCHeader_lblTitle3" style="font-size:24pt;font-weight:bold;">空き照会・予約の申込 施設別空き状況</span></td>
+	</tr>
+	<tr>
+		<td nowrap="nowrap" class="HeaderSub"></td>
+	</tr>
+</tbody></table>
+
+</div>
+
+		</td></tr><tr><td>
+			<table id="TableBody" cellspacing="2" cellpadding="2" width="100%" border="0" style="WIDTH:100%;">
+	<tbody><tr>
+		<td id="TdSideMenu" valign="top" class="tdSideMenuNormal"><table id="ucPCSideMenuBody_DataListBody" cellspacing="0" cellpadding="1" border="0" style="color:Black;width:210px;border-collapse:collapse;">
+			<tbody><tr>
+				<td align="right" valign="middle" style="color:White;">
+			
+				<table id="Table2" cellspacing="0" cellpadding="3" width="100%" border="0">
+				    <tbody><tr>
+				        <td valign="middle">
+				            
+				        </td>
+				    </tr>
+					<tr>
+						<td valign="middle">
+							<input type="submit" name="ucPCSideMenuBody$DataListBody$ctl00$btnMessageTsuuchi" value="メッセージ（通知）" id="ucPCSideMenuBody_DataListBody_ctl00_btnMessageTsuuchi" tabindex="-1" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;width:100%;"></td>
+					</tr>
+					<tr>
+						<td valign="middle">
+							<p>
+								</p>
+						</td>
+					</tr>
+				</tbody></table>
+				<table id="ucPCSideMenuBody_DataListBody_ctl00_tblShori" cellspacing="0" cellpadding="0" width="100%" border="0">
+					<tbody><tr>
+						<td width="5%"></td>
+						<td valign="middle" width="40%">
+							<span id="ucPCSideMenuBody_DataListBody_ctl00_lblSyoriGuide" style="TEXT-ALIGN:Center;display:inline-block;font-size:12pt;font-weight:bold;width:100%;">処理ガイド</span></td>
+						<td valign="middle" width="35%">
+								<input type="submit" name="ucPCSideMenuBody$DataListBody$ctl00$btnDisableSideMenu" value="非表示" id="ucPCSideMenuBody_DataListBody_ctl00_btnDisableSideMenu" tabindex="-1" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;">
+						</td>
+						<td width="20%"></td>
+					</tr>
+				</tbody></table>
+				
+			
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			<a onclick="return Double_ClickCheck();" id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl00_lnkBtnGoPage" tabindex="-1" href="javascript:__doPostBack('ucPCSideMenuBody$DataListBody$ctl01$ucPCSideMenuItem$dataListItem$ctl00$lnkBtnGoPage','')" style="display:inline-block;color:Blue;font-size:11pt;font-weight:bold;height:100%;width:100%;">▼施設選択</a>
+			
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl01_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－市原緑地運動公園</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl02_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－八幡公園</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			<a onclick="return Double_ClickCheck();" id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl00_lnkBtnGoPage" tabindex="-1" href="javascript:__doPostBack('ucPCSideMenuBody$DataListBody$ctl02$ucPCSideMenuItem$dataListItem$ctl00$lnkBtnGoPage','')" style="display:inline-block;color:Blue;font-size:11pt;font-weight:bold;height:100%;width:100%;">▼日時選択</a>
+			
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl01_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－2026年12月7日</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl02_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－表示期間：1週間</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl03_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－時間帯：全日</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl03_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl03_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;background-color:Black;font-size:11pt;height:100%;width:100%;">▼施設別空き状況</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl04_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl04_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼時間帯別空き状況</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	</p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	</p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl07_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl07_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼詳細申請</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl08_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl08_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼申込確認</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl09_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl09_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼申込完了</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td valign="bottom">
+			
+				<span id="ucPCSideMenuBody_DataListBody_ctl10_lblSpace" style="TEXT-ALIGN:Left;display:inline-block;color:Black;font-size:12pt;font-weight:bold;width:100%;">
+					<br>
+					<br>
+					<br>
+				</span>
+				<span id="ucPCSideMenuBody_DataListBody_ctl10_lblFooter" style="TEXT-ALIGN:Left;display:inline-block;color:Black;font-size:12pt;font-weight:bold;width:100%;">途中で、ブラウザの「戻る」は<br>使用しないでください。</span>
+		</td>
+			</tr>
+		</tbody></table>
+</td>
+		<td nowrap="nowrap">
+						<table id="TableMain" style="BACKGROUND-POSITION:right bottom;BACKGROUND-ATTACHMENT:fixed;WIDTH:100%;BACKGROUND-REPEAT:no-repeat;HEIGHT:100%;" cellspacing="0" cellpadding="0" border="0">
+			<tbody><tr>
+				<td style="HEIGHT: 100%" nowrap="nowrap">
+										<div id="DivMain" style="BACKGROUND-POSITION:right bottom;BACKGROUND-ATTACHMENT:fixed;WIDTH:100%;BACKGROUND-REPEAT:no-repeat;">
+											<table><tbody><tr><td style="width: 75%"></td><td style="width: 25%"></td></tr></tbody></table>
+												<table id="Table2" cellspacing="1" cellpadding="1" width="100%" border="0">
+													<tbody><tr>
+														<td colspan="3"><span id="lblCap" style="display:inline-block;font-size:14pt;font-weight:bold;width:100%;">"○"、"△"と表示されている日は申込ができます。申込をしたいところを選んで<br>「次へ」のボタンを押してください。選択すると「選択」の文字が表示されます。<br>複数の日にちの申込ができます。<br>　　　　（○：空き　△：一部空き　×：空きなし　－：申込期間外　＊：公開対象外）</span></td>
+													</tr>
+													<tr>
+													  <td>
+                              
+<table width="100%">
+  <tbody><tr>
+    <td nowrap="nowrap">
+      <span id="ucTermSetting_lblDateFrom" style="color:Black;font-size:12pt;font-weight:bold;">表示開始日：</span>
+    </td>
+    <td nowrap="nowrap">
+      
+      <input name="ucTermSetting$txtDateFrom" type="text" value="2026/12/07" id="ucTermSetting_txtDateFrom" style="font-size:12pt;font-weight:bold;width:120px;">
+      <input type="image" name="ucTermSetting$btnCalendar" id="ucTermSetting_btnCalendar" src="image/Calendar_scheduleHS.png" onclick="return false;WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ucTermSetting$btnCalendar&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" style="border-width:0px;">
+      
+    </td>
+    <td></td>
+    <td nowrap="nowrap">
+      
+    </td>
+    <td>
+      
+    </td>
+    <td nowrap="nowrap" style="width: 5%">
+      
+    </td>
+    <td>
+      
+    </td>
+  </tr>
+  <tr id="ucTermSetting_tr1" style="display:none;">
+					<td nowrap="nowrap">
+      
+    </td>
+					<td nowrap="nowrap">
+      <div id="ucTermSetting_updpnlWeek">
+						
+          <span id="ucTermSetting_cblWeek" style="font-size:10pt;"><input id="ucTermSetting_cblWeek_0" type="checkbox" name="ucTermSetting$cblWeek$0"><label for="ucTermSetting_cblWeek_0">月</label><input id="ucTermSetting_cblWeek_1" type="checkbox" name="ucTermSetting$cblWeek$1"><label for="ucTermSetting_cblWeek_1">火</label><input id="ucTermSetting_cblWeek_2" type="checkbox" name="ucTermSetting$cblWeek$2"><label for="ucTermSetting_cblWeek_2">水</label><input id="ucTermSetting_cblWeek_3" type="checkbox" name="ucTermSetting$cblWeek$3"><label for="ucTermSetting_cblWeek_3">木</label><input id="ucTermSetting_cblWeek_4" type="checkbox" name="ucTermSetting$cblWeek$4"><label for="ucTermSetting_cblWeek_4">金</label><input id="ucTermSetting_cblWeek_5" type="checkbox" name="ucTermSetting$cblWeek$5"><label for="ucTermSetting_cblWeek_5">土</label><input id="ucTermSetting_cblWeek_6" type="checkbox" name="ucTermSetting$cblWeek$6"><label for="ucTermSetting_cblWeek_6">日</label><input id="ucTermSetting_cblWeek_7" type="checkbox" name="ucTermSetting$cblWeek$7"><label for="ucTermSetting_cblWeek_7">祝日</label></span>
+        
+					</div>
+    </td>
+					<td width="5%">
+      &nbsp;</td>
+					<td colspan="2">
+      <div id="ucTermSetting_updpnlWeekAll">
+						
+          <input type="submit" name="ucTermSetting$btnWeekAll" value="全選択" onclick="return Double_ClickCheck();WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ucTermSetting$btnWeekAll&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="ucTermSetting_btnWeekAll" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;">
+        
+					</div>
+    </td>
+					<td width="5%">
+      &nbsp;</td>
+					<td colspan="2" nowrap="nowrap">
+      <div id="ucTermSetting_updpnlTime">
+						
+          
+          <input name="ucTermSetting$txtTimeFrom" type="text" maxlength="2" id="ucTermSetting_txtTimeFrom" disabled="disabled" style="background-color:LightGrey;font-size:10pt;width:20px;"><span id="ucTermSetting_lblTimeFrom" style="font-size:10pt;">時～</span><input name="ucTermSetting$txtTimeTo" type="text" maxlength="2" id="ucTermSetting_txtTimeTo" disabled="disabled" style="background-color:LightGrey;font-size:10pt;width:20px;"><span id="ucTermSetting_lblTimeTo" style="font-size:10pt;">時</span>
+        
+					</div>
+    </td>
+				</tr>
+				
+</tbody></table>
+
+													  </td>
+													  <td>
+													    <table>
+													      <tbody><tr>
+													        <td width="5%">&nbsp;</td>
+													        <td width="1%">
+                                    <input type="submit" name="btnUpdate" value="更新" onclick="NoOnBeforeUnload();WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;btnUpdate&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))" id="btnUpdate" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:12pt;font-weight:bold;"></td>
+													        <td width="5%">&nbsp;</td>
+													      </tr>
+													    </tbody></table>
+													  </td>
+													  <td width="100%">&nbsp;</td>
+													</tr>
+												</tbody></table>
+											<table id="Table3" cellspacing="1" cellpadding="1" width="100%" border="0">
+												<tbody><tr>
+													<td width="5%" valign="middle" nowrap="" align="left"><input type="submit" name="btnPrevPeriod" value="&lt; 前の期間" id="btnPrevPeriod" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;"></td>
+													<td width="5%" valign="middle" nowrap="" align="left"></td>
+													
+													<td width="5%"></td>
+													<td width="70%" nowrap="" align="center"><span id="lblKikanCenter" style="font-size:12pt;font-weight:bold;">別の期間を表示させると、選択の指定は解除されます。</span></td>
+													<td width="5%" valign="middle" nowrap="" align="right"></td>
+													<td width="5%" valign="middle" nowrap="" align="right"><input type="submit" name="btnNextPeriod" value="次の期間 &gt;" id="btnNextPeriod" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;"></td>
+													<td width="5%"></td>
+												</tr>
+											</tbody></table>
+											<table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+												<tbody><tr>
+													<td nowrap="" align="left"><table id="dlRepeat" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td>
+																
+<font face="MS UI Gothic">
+<table id="dlRepeat_ctl00_tpItem_Table1" cellspacing="1" cellpadding="1" border="0" width="100%">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%" colspan="2" bgcolor="#e6e6fa">
+				<table id="Table2" cellspacing="1" cellpadding="1" width="100%" border="1" style="HEIGHT: 28px" align="right">
+					<tbody><tr>
+						<td valign="bottom" nowrap="" width="90%" colspan="2">
+								<a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl00_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size: 14pt; font-weight: bold; background-color: darkorange;">市原緑地運動公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl00_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								</td>
+					</tr>
+				</tbody></table>
+			
+		</td>
+							</tr>
+							<tr>
+								<td id="dlRepeat_ctl00_tpItem_tdSSBikou" nowrap="nowrap" width="90%" colspan="2" bgcolor="#e6e6fa">
+                <table id="Table3" cellspacing="1" cellpadding="1" width="100%" style="HEIGHT: 24px" align="right">
+                    <tbody><tr>            
+	                    <td><span id="dlRepeat_ctl00_tpItem_lblSSBikou" style="font-size:14pt;font-weight:bold;">●平成27年4月1日より公共施設予約システムの運用を変更します。<br><br>　　１　随時予約の初日受付開始時間　午前6時から（2日目以降は24時間受付可能）<br><br>　　２　空室状況の確認　　　　　　　　　　2か月先の月末まで<br><br>　　　くわしくは<a href="http://www.city.ichihara.chiba.jp/shisetsu/yoyaku/oshirase/unyou_change.html">市のホームページ</a>へ</span></td>							
+					</tr>
+                </tbody></table>
+        </td>
+							</tr>
+							<tr>
+								<td nowrap="nowrap" align="center" colspan="2">
+		<table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl00_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+									<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+										<td style="width:40%;white-space:nowrap;">2026年12月<br></td><td style="font-size:14pt;font-weight:bold;width:10%;white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl01_lblTeiin_Head" style="TEXT-ALIGN:Center;display:inline-block;color:White;font-size:14pt;width:100%;">定員</span>
+							</td><td style="white-space:nowrap;">7<br>月</td><td style="white-space:nowrap;">8<br>火</td><td style="white-space:nowrap;">9<br>水</td><td style="white-space:nowrap;">10<br>木</td><td style="white-space:nowrap;">11<br>金</td><td style="white-space:nowrap;">12<br>土</td><td style="white-space:nowrap;">13<br>日</td>
+									</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_lblShitsujou" style="font-size:14pt;font-weight:bold;">ゼットエーボールパーク</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl02_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl02$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td>
+									</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第１庭球場</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td>
+									</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第２庭球場</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td>
+									</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海体育館</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td>
+									</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海プール</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261207" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261208" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261209" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261210" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261211" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261212" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l20261213" style="font-size:14pt;">休館</span></td>
+									</tr>
+								</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="left">
+							<a id="dlRepeat_ctl00_tpItem_Migrated_lnkPrevSpan" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$Migrated_lnkPrevSpan','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt; 前の期間を表示</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl00_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl00_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td align="right">
+							<a id="dlRepeat_ctl00_tpItem_Migrated_lnkNextSpan" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$Migrated_lnkNextSpan','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次の期間を表示 &gt;</a></td>
+					</tr>
+				</tbody></table>
+			
+		</td>
+							</tr>
+						</tbody></table>
+						
+</font>
+
+															</td>
+					</tr><tr>
+						<td>
+																
+<font face="MS UI Gothic">
+<table id="dlRepeat_ctl01_tpItem_Table1" cellspacing="1" cellpadding="1" border="0" width="100%">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%" colspan="2" bgcolor="#e6e6fa">
+				<table id="Table2" cellspacing="1" cellpadding="1" width="100%" border="1" style="HEIGHT: 28px" align="right">
+					<tbody><tr>
+						<td valign="bottom" nowrap="" width="90%" colspan="2">
+								<a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl01_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">八幡公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl01_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+								&nbsp;&nbsp;&nbsp;&nbsp;
+								</td>
+					</tr>
+				</tbody></table>
+			
+		</td>
+							</tr>
+							<tr>
+								<td id="dlRepeat_ctl01_tpItem_tdSSBikou" nowrap="nowrap" width="90%" colspan="2" bgcolor="#e6e6fa">
+                <table id="Table3" cellspacing="1" cellpadding="1" width="100%" style="HEIGHT: 24px" align="right">
+                    <tbody><tr>            
+	                    <td><span id="dlRepeat_ctl01_tpItem_lblSSBikou" style="font-size:14pt;font-weight:bold;">●平成27年4月1日より公共施設予約システムの運用を変更します。<br><br>　　１　随時予約の初日受付開始時間　午前6時から（2日目以降は24時間受付可能）<br><br>　　２　空室状況の確認　　　　　　　　　　2か月先の月末まで<br><br>　　　くわしくは<a href="http://www.city.ichihara.chiba.jp/shisetsu/yoyaku/oshirase/unyou_change.html">市のホームページ</a>へ</span></td>							
+					</tr>
+                </tbody></table>
+        </td>
+							</tr>
+							<tr>
+								<td nowrap="nowrap" align="center" colspan="2">
+		<table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl01_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+									<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+										<td style="width:40%;white-space:nowrap;">2026年12月<br></td><td style="font-size:14pt;font-weight:bold;width:10%;white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl01_lblTeiin_Head" style="TEXT-ALIGN:Center;display:inline-block;color:White;font-size:14pt;width:100%;">定員</span>
+							</td><td style="white-space:nowrap;">7<br>月</td><td style="white-space:nowrap;">8<br>火</td><td style="white-space:nowrap;">9<br>水</td><td style="white-space:nowrap;">10<br>木</td><td style="white-space:nowrap;">11<br>金</td><td style="white-space:nowrap;">12<br>土</td><td style="white-space:nowrap;">13<br>日</td>
+									</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_lblShitsujou" style="font-size:14pt;font-weight:bold;">八幡プール</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261207" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261208" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261209" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261210" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261211" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261212" style="font-size:14pt;">休館</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l20261213" style="font-size:14pt;">休館</span></td>
+									</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_lblShitsujou" style="font-size:14pt;font-weight:bold;">八幡庭球場</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl03_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl03$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td>
+									</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+										<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_lblShitsujou" style="font-size:14pt;font-weight:bold;">八幡球技場</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261207" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261207','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;－&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261208" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261208','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261209" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261209','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261210" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261210','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261211" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261211','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;△&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261212" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261212','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b20261213" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b20261213','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;×&nbsp;&nbsp;</a></td>
+									</tr>
+								</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="left">
+							<a id="dlRepeat_ctl01_tpItem_Migrated_lnkPrevSpan" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$Migrated_lnkPrevSpan','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt; 前の期間を表示</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl01_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl01_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td align="right">
+							<a id="dlRepeat_ctl01_tpItem_Migrated_lnkNextSpan" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$Migrated_lnkNextSpan','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次の期間を表示 &gt;</a></td>
+					</tr>
+				</tbody></table>
+			
+		</td>
+							</tr>
+						</tbody></table>
+						
+</font>
+
+															</td>
+					</tr>
+				</tbody></table></td>
+												</tr>
+											</tbody></table>
+											&nbsp;</div>
+									
+								</td>
+			</tr>
+			<tr>
+				<td style="WIDTH: 100%" nowrap="nowrap">
+<div class="FooterMain">
+  <table id="ucPCFooter_TableFooter" cellspacing="1" cellpadding="1" border="0" align="center">
+					<tbody><tr>
+						<td nowrap="nowrap" width="3%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlUtilBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnUtil" value="色・文字サイズ変更" id="ucPCFooter_btnUtil" tabindex="104" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+				  <div id="ucPCFooter_pnlMenuBtn">
+							
+					  <input type="submit" name="ucPCFooter$btnToMenu" value="メニューへ" id="ucPCFooter_btnToMenu" tabindex="103" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+				  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+			  
+			  </td>
+						<td nowrap="nowrap" width="2%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlBackBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnBack" value="&lt;&lt; 戻る" id="ucPCFooter_btnBack" tabindex="101" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlNextBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnForward" value="次へ &gt;&gt;" id="ucPCFooter_btnForward" tabindex="100" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();if (click_flg == 0){SetDisabled(this);__doPostBack('ucPCFooter$btnForward','');}return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#FFCC99;border-color:#FFCC99;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="100%"></td>
+					</tr>
+				</tbody></table>
+				
+</div></td>
+			</tr>
+		</tbody></table>
+		
+					</td>
+	</tr>
+</tbody></table>
+
+		</td></tr></tbody></table>
+		
+
+<script language="javascript"><!--
+    document.bgColor="#ffffff"
+//--></script><script language="javascript">var f = AjaxControlToolkit.CalendarBehavior.prototype._performLayout.toString();f = f.replace('"MMMM, yyyy"','"yyyy年 M月"').replace('"MMMM d, yyyy"','"yyyy年 M月 d日"');eval("AjaxControlToolkit.CalendarBehavior.prototype._performLayout = "+f);</script>
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.initialize();
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.CalendarBehavior, {"animated":false,"button":$get("ucTermSetting_btnCalendar"),"format":"yyyy/MM/dd","id":"ucTermSetting_ceCalendar","popupPosition":2}, null, null, $get("ucTermSetting_txtDateFrom"));
+});
+//]]>
+</script>
+</form>
+	
+
+</body></html>

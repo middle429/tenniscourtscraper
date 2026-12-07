@@ -1,0 +1,750 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html><head lang="ja"><title>
+	時間帯別空き状況
+</title><meta content="Microsoft Visual Studio 7.0" name="GENERATOR"><meta content="C#" name="CODE_LANGUAGE"><meta content="JavaScript" name="vs_defaultClientScript"><meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema"><meta name="viewport" content="width=1280"><meta http-equiv="content-language" content="ja"><link href="App_Themes/Basic/StyleSheet.css" type="text/css" rel="stylesheet"><link rel="stylesheet" type="text/css" href="https://www2.pf489.com/ichihara/web/eGRStyle.css"><link rel="stylesheet" type="text/css" href="https://www2.pf489.com/ichihara/web/RoundedStyle.css"></head>
+    <body onload="InitFocusLinkButton()" bgcolor="#ffffff">
+        <form name="Form1" method="post" action="Wg_JikantaibetsuAkiJoukyou.aspx" id="Form1" lang="ja">
+<div>
+<input type="hidden" name="h_StringSelect" id="h_StringSelect" value="選択">
+<input type="hidden" name="h_StringTyuusen" id="h_StringTyuusen" value="抽選">
+<input type="hidden" name="h_StringTeiki" id="h_StringTeiki" value="定期">
+<input type="hidden" name="h_GradientButtonFlg" id="h_GradientButtonFlg" value="true">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTExMTI2OTI5MzFkZAaeaLhIYR7tgNLb4q6K99zEX2BT">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['Form1'];
+if (!theForm) {
+    theForm = document.Form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script language="JavaScript" src="OecButton.js"></script><script language="JavaScript" src="OecBody.js"></script><script language="JavaScript" src="OecLinkButton.js"></script>
+<script language="javascript">
+<!--
+    function lbF(linkButton) {
+        linkButton.style.backgroundColor = 'DarkOrange';
+    }
+    function lbB(linkButton) {
+        linkButton.style.backgroundColor = '';
+    }
+    function SetDefaultLinkColor(linkButton) {
+        linkButton.style.color = '#0000ff';
+    }
+    function SetVisitedLinkColor(linkButton) {
+        linkButton.style.color = '#ff0000';
+    }
+// -->
+</script>
+<script language="JavaScript" src="OecRadioButton.js"></script><script language="JavaScript">var dialog_flg = 0;</script><script language="JavaScript" src="OecBody.js"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9771787B">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkShisetsu" id="h_dlRepeat_ctl00_tpItem_lnkShisetsu" value="市原緑地運動公園">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b1" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b1" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b4" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl03_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b0" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b1" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b1" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b3" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b4" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl04_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b0" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b1" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b1" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b3" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b4" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl05_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b0" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b1" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b1" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b2" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b2" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b3" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b4" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl06_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b0" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b2" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b2" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b3" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b4" id="h_dlRepeat_ctl00_tpItem_dgTable_ctl07_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkBackCenter" id="h_dlRepeat_ctl00_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl00_tpItem_lnkNextCenter" id="h_dlRepeat_ctl00_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkShisetsu" id="h_dlRepeat_ctl01_tpItem_lnkShisetsu" value="市原緑地運動公園">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b2" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b2" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b3" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b4" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl04_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl05_b3" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl05_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl05_b4" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl05_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl06_b3" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl06_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl06_b4" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl06_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl07_b3" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl07_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_dgTable_ctl07_b4" id="h_dlRepeat_ctl01_tpItem_dgTable_ctl07_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkBackCenter" id="h_dlRepeat_ctl01_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl01_tpItem_lnkNextCenter" id="h_dlRepeat_ctl01_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_lnkShisetsu" id="h_dlRepeat_ctl02_tpItem_lnkShisetsu" value="市原緑地運動公園">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl02_b2" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl02_b2" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl03_b2" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl03_b2" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl03_b3" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl03_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl04_b3" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl04_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl04_b4" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl04_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b0" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b3" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b4" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl05_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b0" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b0" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b1" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b1" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b3" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b4" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl06_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl07_b3" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl07_b3" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_dgTable_ctl07_b4" id="h_dlRepeat_ctl02_tpItem_dgTable_ctl07_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_lnkBackCenter" id="h_dlRepeat_ctl02_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl02_tpItem_lnkNextCenter" id="h_dlRepeat_ctl02_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_lnkShisetsu" id="h_dlRepeat_ctl03_tpItem_lnkShisetsu" value="市原緑地運動公園">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_dgTable_ctl04_b5" id="h_dlRepeat_ctl03_tpItem_dgTable_ctl04_b5" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_dgTable_ctl05_b4" id="h_dlRepeat_ctl03_tpItem_dgTable_ctl05_b4" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_dgTable_ctl05_b5" id="h_dlRepeat_ctl03_tpItem_dgTable_ctl05_b5" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_dgTable_ctl06_b5" id="h_dlRepeat_ctl03_tpItem_dgTable_ctl06_b5" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_dgTable_ctl07_b5" id="h_dlRepeat_ctl03_tpItem_dgTable_ctl07_b5" value="&amp;nbsp;&amp;nbsp;○&amp;nbsp;&amp;nbsp;">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_lnkBackCenter" id="h_dlRepeat_ctl03_tpItem_lnkBackCenter" value="&lt;&lt; 戻る">
+	<input type="hidden" name="h_dlRepeat_ctl03_tpItem_lnkNextCenter" id="h_dlRepeat_ctl03_tpItem_lnkNextCenter" value="次へ &gt;&gt;">
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEWRQKI7o24BQK+ya+NDAL9ofEWAsHbkbICAvfWqo8IAuKEzmUCluHWlQYCgqqktA8CgqqQtA8C58CCnwUC58CGnwUC58D+ngUC58DyngUCzNfkiQsCzNfoiQsCzNfgiQsCzNfUiQsCse7GdAKx7sp0ArHuvnQCse7CdAKx7rZ0ApaFqd8GApaFod8GApaFpd8GApaFmd8GAom7yfANAsnlt3gCxeepjgoCnKCi/QcCnKCm/QcCnKCK/QcCgbeI6A0Cgbfs5w0C5s3q0gMC5s3O0gMCy+TMvQkCy+SwvQkCzb3kvwEC+erSxQQC2PPNpwIC1NDKjQcCuees+AwCueew+AwCnv6S4wICnv6W4wICg5XpzQgCg5X1zQgCg5X5zQgC6KvLuA4C6KvPuA4C6KvXuA4C6KvbuA4CzcK5owQCzcK9owQC8s2QkQoC5PueigsC55/CoA4Cp7CQrg4CjMf2mAQCjMfymAQC8d3UgwoC1vS27g8C7/XkyQUCo6WzwQYC+4Dv7AECoNOADgLy9PyYAQLw07X8BQ12O40SQc65DFA+QnincAjRiPl9">
+</div>
+		<table style="width: 100%; border-width: 0;"><tbody><tr><td>
+            
+<div class="HeaderMainDiv">
+  <table id="ucPCHeader_TableHeader" cellspacing="1" cellpadding="1" border="0" width="100%">
+	<tbody><tr class="HeaderMain">
+		<td nowrap="nowrap">
+			  <span id="ucPCHeader_lblTitle1" style="font-size:24pt;font-weight:bold;">市原市</span>
+  			
+			  <span id="ucPCHeader_lblTitle2" style="font-size:14pt;font-weight:bold;">公共施設予約システム</span>
+  			
+			  <span id="ucPCHeader_lblTitle3" style="font-size:24pt;font-weight:bold;">空き照会・予約の申込 時間帯別空き状況</span></td>
+	</tr>
+	<tr>
+		<td nowrap="nowrap" class="HeaderSub"></td>
+	</tr>
+</tbody></table>
+
+</div>
+
+		</td></tr><tr><td>
+            <table id="TableBody" cellspacing="2" cellpadding="2" width="100%" border="0" style="WIDTH:100%;">
+	<tbody><tr>
+		<td id="TdSideMenu" valign="top" class="tdSideMenuNormal"><table id="ucPCSideMenuBody_DataListBody" cellspacing="0" cellpadding="1" border="0" style="color:Black;width:210px;border-collapse:collapse;">
+			<tbody><tr>
+				<td align="right" valign="middle" style="color:White;">
+			
+				<table id="Table2" cellspacing="0" cellpadding="3" width="100%" border="0">
+				    <tbody><tr>
+				        <td valign="middle">
+				            
+				        </td>
+				    </tr>
+					<tr>
+						<td valign="middle">
+							<input type="submit" name="ucPCSideMenuBody$DataListBody$ctl00$btnMessageTsuuchi" value="メッセージ（通知）" id="ucPCSideMenuBody_DataListBody_ctl00_btnMessageTsuuchi" tabindex="-1" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;width:100%;"></td>
+					</tr>
+					<tr>
+						<td valign="middle">
+							<p>
+								</p>
+						</td>
+					</tr>
+				</tbody></table>
+				<table id="ucPCSideMenuBody_DataListBody_ctl00_tblShori" cellspacing="0" cellpadding="0" width="100%" border="0">
+					<tbody><tr>
+						<td width="5%"></td>
+						<td valign="middle" width="40%">
+							<span id="ucPCSideMenuBody_DataListBody_ctl00_lblSyoriGuide" style="TEXT-ALIGN:Center;display:inline-block;font-size:12pt;font-weight:bold;width:100%;">処理ガイド</span></td>
+						<td valign="middle" width="35%">
+								<input type="submit" name="ucPCSideMenuBody$DataListBody$ctl00$btnDisableSideMenu" value="非表示" id="ucPCSideMenuBody_DataListBody_ctl00_btnDisableSideMenu" tabindex="-1" class="gradient_Blue10" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;font-size:10pt;font-weight:bold;">
+						</td>
+						<td width="20%"></td>
+					</tr>
+				</tbody></table>
+				
+			
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			<a onclick="return Double_ClickCheck();" id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl00_lnkBtnGoPage" tabindex="-1" href="javascript:__doPostBack('ucPCSideMenuBody$DataListBody$ctl01$ucPCSideMenuItem$dataListItem$ctl00$lnkBtnGoPage','')" style="display:inline-block;color:Blue;font-size:11pt;font-weight:bold;height:100%;width:100%;">▼施設選択</a>
+			
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl01_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－市原緑地運動公園</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl01_ucPCSideMenuItem_dataListItem_ctl02_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－八幡公園</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			<a onclick="return Double_ClickCheck();" id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl00_lnkBtnGoPage" tabindex="-1" href="javascript:__doPostBack('ucPCSideMenuBody$DataListBody$ctl02$ucPCSideMenuItem$dataListItem$ctl00$lnkBtnGoPage','')" style="display:inline-block;color:Blue;font-size:11pt;font-weight:bold;height:100%;width:100%;">▼日時選択</a>
+			
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl01_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－2026年12月7日</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl02_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－表示期間：1週間</span>
+		</td>
+					</tr><tr>
+						<td style="color:#000066;white-space:nowrap;">
+			<span id="ucPCSideMenuBody_DataListBody_ctl02_ucPCSideMenuItem_dataListItem_ctl03_lblItem" style="display:inline-block;font-size:11pt;font-weight:bold;width:100%;">－時間帯：全日</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl03_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			<a onclick="return Double_ClickCheck();" id="ucPCSideMenuBody_DataListBody_ctl03_ucPCSideMenuItem_dataListItem_ctl00_lnkBtnGoPage" tabindex="-1" href="javascript:__doPostBack('ucPCSideMenuBody$DataListBody$ctl03$ucPCSideMenuItem$dataListItem$ctl00$lnkBtnGoPage','')" style="display:inline-block;color:Blue;font-size:11pt;font-weight:bold;height:100%;width:100%;">▼施設別空き状況</a>
+			
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl04_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl04_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;background-color:Black;font-size:11pt;height:100%;width:100%;">▼時間帯別空き状況</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	</p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	</p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl07_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl07_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼詳細申請</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl08_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl08_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼申込確認</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td>
+			
+<p>
+	<table id="ucPCSideMenuBody_DataListBody_ctl09_ucPCSideMenuItem_dataListItem" cellspacing="0" cellpadding="1" border="0" style="border-color:#CCCCCC;height:100%;width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td style="color:White;font-weight:bold;white-space:nowrap;">
+			
+			<span id="ucPCSideMenuBody_DataListBody_ctl09_ucPCSideMenuItem_dataListItem_ctl00_lnkLblGoPage" style="display:inline-block;color:Black;font-size:11pt;height:100%;width:100%;">▼申込完了</span>
+		</td>
+					</tr>
+				</tbody></table></p>
+
+		</td>
+			</tr><tr>
+				<td valign="bottom">
+			
+				<span id="ucPCSideMenuBody_DataListBody_ctl10_lblSpace" style="TEXT-ALIGN:Left;display:inline-block;color:Black;font-size:12pt;font-weight:bold;width:100%;">
+					<br>
+					<br>
+					<br>
+				</span>
+				<span id="ucPCSideMenuBody_DataListBody_ctl10_lblFooter" style="TEXT-ALIGN:Left;display:inline-block;color:Black;font-size:12pt;font-weight:bold;width:100%;">途中で、ブラウザの「戻る」は<br>使用しないでください。</span>
+		</td>
+			</tr>
+		</tbody></table>
+</td>
+		<td nowrap="nowrap">
+                        <table id="TableMain" style="BACKGROUND-POSITION:right bottom;BACKGROUND-ATTACHMENT:fixed;WIDTH:100%;BACKGROUND-REPEAT:no-repeat;HEIGHT:100%;" cellspacing="0" cellpadding="0" border="0">
+			<tbody><tr>
+				<td style="HEIGHT: 100%" nowrap="nowrap">
+                                        <div id="DivMain" style="BACKGROUND-POSITION:right bottom;BACKGROUND-ATTACHMENT:fixed;WIDTH:100%;BACKGROUND-REPEAT:no-repeat;">
+                                                <table id="Table2" cellspacing="1" cellpadding="1" width="100%">
+                                                    <tbody><tr>
+                                                        <td><span id="lblCap" style="display:inline-block;font-size:14pt;font-weight:bold;width:100%;">複数の時間帯の申込ができます。申込をしたいところを選んで<br>「次へ」のボタンを押してください。選択すると「選択」の文字が表示されます。<br>空きの時間帯でも予約が完了するまでの間に他の利用者に予約される場合があります。<br> 　　　　（○：空きあり　△：用途によっては使用可能　×：空きなし　－：申込対象外）</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span id="lblExpl" style="font-size:14pt;font-weight:bold;">&nbsp;</span></td>
+                                                    </tr>
+                                                </tbody></table>
+                                            <table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+                                                <tbody><tr>
+                                                    <td nowrap="" align="center"><table id="dlRepeat" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+					<tbody><tr>
+						<td>
+                                                                
+<font face="MS UI Gothic">
+<table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+	<tbody><tr>
+		<td style="HEIGHT: 31px" bgcolor="#e6e6fa">
+					<table id="dlRepeat_ctl00_tpItem_Table2" style="HEIGHT: 28px" cellspacing="1" cellpadding="1" width="100%" align="right" border="1">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%"><a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl00_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size: 14pt; font-weight: bold; background-color: darkorange;">市原緑地運動公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl00_tpItem_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第１庭球場</span>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl00_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+							</td>
+							</tr>
+						</tbody></table>
+						
+				
+		</td>
+	</tr>
+	<tr>
+		<td nowrap="" align="center" colspan="4"><table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl00_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+							<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+								<td style="width:40%;white-space:nowrap;">2026年12月8日<br>（火）</td><td style="width:10%;white-space:nowrap;">定員</td><td style="white-space:nowrap;">9:00～<br>11:00</td><td style="white-space:nowrap;">11:00～<br>13:00</td><td style="white-space:nowrap;">13:00～<br>15:00</td><td style="white-space:nowrap;">15:00～<br>17:00</td><td style="white-space:nowrap;">17:00～<br>19:00</td><td style="white-space:nowrap;">19:00～<br>21:00</td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_lblMen" style="font-size:14pt;font-weight:bold;">Ａコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l4" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl02_l5" style="font-size:14pt;">メンテ</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_lblMen" style="font-size:14pt;font-weight:bold;">Ｂコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b1" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b1','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl03_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl03$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl03_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_lblMen" style="font-size:14pt;font-weight:bold;">Ｃコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b1" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b1','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl04_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl04$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl04_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_lblMen" style="font-size:14pt;font-weight:bold;">Ｄコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b1" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b1','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl05_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl05$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl05_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_lblMen" style="font-size:14pt;font-weight:bold;">Ｅコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl06_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl06$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl06_b1" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl06$b1','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl06_b2" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl06$b2','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl06_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl06$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl06_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl06$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl06_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl07_lblMen" style="font-size:14pt;font-weight:bold;">Ｆコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl00_tpItem_dgTable_ctl07_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl07_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl07$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl07_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl07_b2" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl07$b2','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl07_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl07$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl00_tpItem_dgTable_ctl07_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$dgTable$ctl07$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl00_tpItem_dgTable_ctl07_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr>
+						</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl00_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl00_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl00$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+					</tr>
+				</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+</font>
+
+                                                            </td>
+					</tr><tr>
+						<td>
+                                                                
+<font face="MS UI Gothic">
+<table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+	<tbody><tr>
+		<td style="HEIGHT: 31px" bgcolor="#e6e6fa">
+					<table id="dlRepeat_ctl01_tpItem_Table2" style="HEIGHT: 28px" cellspacing="1" cellpadding="1" width="100%" align="right" border="1">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%"><a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl01_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">市原緑地運動公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl01_tpItem_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第１庭球場</span>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl01_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+							</td>
+							</tr>
+						</tbody></table>
+						
+				
+		</td>
+	</tr>
+	<tr>
+		<td nowrap="" align="center" colspan="4"><table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl01_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+							<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+								<td style="width:40%;white-space:nowrap;">2026年12月10日<br>（木）</td><td style="width:10%;white-space:nowrap;">定員</td><td style="white-space:nowrap;">9:00～<br>11:00</td><td style="white-space:nowrap;">11:00～<br>13:00</td><td style="white-space:nowrap;">13:00～<br>15:00</td><td style="white-space:nowrap;">15:00～<br>17:00</td><td style="white-space:nowrap;">17:00～<br>19:00</td><td style="white-space:nowrap;">19:00～<br>21:00</td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_lblMen" style="font-size:14pt;font-weight:bold;">Ａコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l3" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l4" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl02_l5" style="font-size:14pt;">メンテ</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_lblMen" style="font-size:14pt;font-weight:bold;">Ｂコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl03_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_lblMen" style="font-size:14pt;font-weight:bold;">Ｃコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b2" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b2','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl04_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl04$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl04_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_lblMen" style="font-size:14pt;font-weight:bold;">Ｄコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl05_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl05$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl05_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl05$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl05_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_lblMen" style="font-size:14pt;font-weight:bold;">Ｅコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl06_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl06$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl06_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl06$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl06_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_lblMen" style="font-size:14pt;font-weight:bold;">Ｆコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl07_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl07$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl01_tpItem_dgTable_ctl07_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$dgTable$ctl07$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl01_tpItem_dgTable_ctl07_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr>
+						</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl01_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl01_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl01$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+					</tr>
+				</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+</font>
+
+                                                            </td>
+					</tr><tr>
+						<td>
+                                                                
+<font face="MS UI Gothic">
+<table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+	<tbody><tr>
+		<td style="HEIGHT: 31px" bgcolor="#e6e6fa">
+					<table id="dlRepeat_ctl02_tpItem_Table2" style="HEIGHT: 28px" cellspacing="1" cellpadding="1" width="100%" align="right" border="1">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%"><a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl02_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">市原緑地運動公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl02_tpItem_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第１庭球場</span>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl02_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+							</td>
+							</tr>
+						</tbody></table>
+						
+				
+		</td>
+	</tr>
+	<tr>
+		<td nowrap="" align="center" colspan="4"><table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl02_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+							<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+								<td style="width:40%;white-space:nowrap;">2026年12月11日<br>（金）</td><td style="width:10%;white-space:nowrap;">定員</td><td style="white-space:nowrap;">9:00～<br>11:00</td><td style="white-space:nowrap;">11:00～<br>13:00</td><td style="white-space:nowrap;">13:00～<br>15:00</td><td style="white-space:nowrap;">15:00～<br>17:00</td><td style="white-space:nowrap;">17:00～<br>19:00</td><td style="white-space:nowrap;">19:00～<br>21:00</td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_lblMen" style="font-size:14pt;font-weight:bold;">Ａコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl02_b2" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl02$b2','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_l3" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_l4" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl02_l5" style="font-size:14pt;">メンテ</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_lblMen" style="font-size:14pt;font-weight:bold;">Ｂコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl03_b2" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl03$b2','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl03_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl03$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl03_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_lblMen" style="font-size:14pt;font-weight:bold;">Ｃコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl04_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl04$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl04_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl04$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl04_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl05_lblMen" style="font-size:14pt;font-weight:bold;">Ｄコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl05_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl05_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl05$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl05_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl05_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl05_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl05$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl05_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl05$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl05_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl06_lblMen" style="font-size:14pt;font-weight:bold;">Ｅコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl06_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl06_b0" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl06$b0','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl06_b1" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl06$b1','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl06_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl06_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl06$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl06_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl06$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl06_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_lblMen" style="font-size:14pt;font-weight:bold;">Ｆコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl07_b3" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl07$b3','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl02_tpItem_dgTable_ctl07_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$dgTable$ctl07$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl02_tpItem_dgTable_ctl07_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr>
+						</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl02_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl02_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl02$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+					</tr>
+				</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+</font>
+
+                                                            </td>
+					</tr><tr>
+						<td>
+                                                                
+<font face="MS UI Gothic">
+<table id="Table1" cellspacing="1" cellpadding="1" width="100%" border="0">
+	<tbody><tr>
+		<td style="HEIGHT: 31px" bgcolor="#e6e6fa">
+					<table id="dlRepeat_ctl03_tpItem_Table2" style="HEIGHT: 28px" cellspacing="1" cellpadding="1" width="100%" align="right" border="1">
+							<tbody><tr>
+								<td nowrap="nowrap" width="90%"><a onclick="javascript:window.open(&quot;https://ichiharazaidan-s.com/&quot;,&quot;&quot;,&quot;toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=yes,resizable=yes,width=180,height=180&quot;);return false;" id="dlRepeat_ctl03_tpItem_lnkShisetsu" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$lnkShisetsu','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">市原緑地運動公園</a>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl03_tpItem_lblShitsujou" style="font-size:14pt;font-weight:bold;">臨海第１庭球場</span>&nbsp;&nbsp;&nbsp;&nbsp;
+								<span id="dlRepeat_ctl03_tpItem_lblGuideExpl" style="color:Blue;font-size:12pt;font-weight:bold;">下線のある施設は案内画面があります。</span>
+							</td>
+							</tr>
+						</tbody></table>
+						
+				
+		</td>
+	</tr>
+	<tr>
+		<td nowrap="" align="center" colspan="4"><table cellspacing="0" rules="all" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" border="1" id="dlRepeat_ctl03_tpItem_dgTable" style="border-style:None;font-size:14pt;font-weight:bold;width:100%;border-collapse:collapse;">
+							<tbody><tr class="TitleColor" align="center" valign="middle" style="white-space:nowrap;">
+								<td style="width:40%;white-space:nowrap;">2026年12月12日<br>（土）</td><td style="width:10%;white-space:nowrap;">定員</td><td style="white-space:nowrap;">9:00～<br>11:00</td><td style="white-space:nowrap;">11:00～<br>13:00</td><td style="white-space:nowrap;">13:00～<br>15:00</td><td style="white-space:nowrap;">15:00～<br>17:00</td><td style="white-space:nowrap;">17:00～<br>19:00</td><td style="white-space:nowrap;">19:00～<br>21:00</td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_lblMen" style="font-size:14pt;font-weight:bold;">Ａコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l4" style="font-size:14pt;">メンテ</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl02_l5" style="font-size:14pt;">メンテ</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_lblMen" style="font-size:14pt;font-weight:bold;">Ｂコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl03_l5" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_lblMen" style="font-size:14pt;font-weight:bold;">Ｃコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl04_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl03_tpItem_dgTable_ctl04_b5" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$dgTable$ctl04$b5','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_lblMen" style="font-size:14pt;font-weight:bold;">Ｄコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl05_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl03_tpItem_dgTable_ctl05_b4" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$dgTable$ctl05$b4','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl03_tpItem_dgTable_ctl05_b5" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$dgTable$ctl05$b5','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td>
+							</tr><tr align="center" valign="middle" style="background-color:White;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_lblMen" style="font-size:14pt;font-weight:bold;">Ｅコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl06_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl03_tpItem_dgTable_ctl06_b5" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$dgTable$ctl06$b5','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td>
+							</tr><tr align="center" valign="middle" style="background-color:Lavender;white-space:nowrap;">
+								<td align="left" style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_lblMen" style="font-size:14pt;font-weight:bold;">Ｆコート</span>
+							</td><td style="white-space:nowrap;">
+								<span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_lblTeiin" style="TEXT-ALIGN:Center;display:inline-block;font-size:14pt;font-weight:bold;width:100%;">－</span>
+							</td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_l0" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_l1" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_l2" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_l3" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><span id="dlRepeat_ctl03_tpItem_dgTable_ctl07_l4" style="font-size:14pt;">&nbsp;&nbsp;×&nbsp;&nbsp;</span></td><td style="white-space:nowrap;"><a onclick="return false;" id="dlRepeat_ctl03_tpItem_dgTable_ctl07_b5" tabindex="1" onmousedown="mouseDown(event); return false;" onmouseup="mouseUp(event);" onkeypress="keyPress(event);" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$dgTable$ctl07$b5','')" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&nbsp;&nbsp;○&nbsp;&nbsp;</a></td>
+							</tr>
+						</tbody></table>
+				<table id="TableFoot" cellspacing="1" cellpadding="1" width="100%" border="0">
+					<tbody><tr>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+						<td>&nbsp;</td>
+						<td align="right">
+							<a id="dlRepeat_ctl03_tpItem_lnkBackCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$lnkBackCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">&lt;&lt; 戻る</a></td>
+						<td>&nbsp;</td>
+						<td align="left">
+							<a id="dlRepeat_ctl03_tpItem_lnkNextCenter" tabindex="1" href="javascript:__doPostBack('dlRepeat$ctl03$tpItem$lnkNextCenter','')" pb="True" onclick="NoOnBeforeUnload();return DCC(this)" onfocus="lbF(this)" onblur="lbB(this)" style="font-size:14pt;font-weight:bold;">次へ &gt;&gt;</a></td>
+						<td>&nbsp;</td>
+						<td align="right">
+							</td>
+						<td>&nbsp;</td>
+						<td align="left">
+							</td>
+					</tr>
+				</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+</font>
+
+                                                            </td>
+					</tr>
+				</tbody></table></td>
+                                                </tr>
+                                            </tbody></table>
+                                            &nbsp;</div>
+                                    
+                                </td>
+			</tr>
+			<tr>
+				<td style="WIDTH: 100%" nowrap="nowrap">
+<div class="FooterMain">
+  <table id="ucPCFooter_TableFooter" cellspacing="1" cellpadding="1" border="0" align="center">
+					<tbody><tr>
+						<td nowrap="nowrap" width="3%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlUtilBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnUtil" value="色・文字サイズ変更" id="ucPCFooter_btnUtil" tabindex="104" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+				  <div id="ucPCFooter_pnlMenuBtn">
+							
+					  <input type="submit" name="ucPCFooter$btnToMenu" value="メニューへ" id="ucPCFooter_btnToMenu" tabindex="103" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+				  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+			  
+			  </td>
+						<td nowrap="nowrap" width="2%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlBackBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnBack" value="&lt;&lt; 戻る" id="ucPCFooter_btnBack" tabindex="101" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#D9CCFF;border-color:#D9CCFF;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="1%"></td>
+						<td nowrap="nowrap">
+			  <div id="ucPCFooter_pnlNextBtn">
+							
+				  <input type="submit" name="ucPCFooter$btnForward" value="次へ &gt;&gt;" id="ucPCFooter_btnForward" tabindex="100" class="gradient_Blue14" focusedborderstyle="" focusedbordercolor="" borderstyle="" bordercolor="" pb="True" onclick="NoOnBeforeUnload();if (click_flg == 0){SetDisabled(this);__doPostBack('ucPCFooter$btnForward','');}return Button_OnClick(this);" onfocus="Button_OnFocus(this)" onblur="Button_OnBlur(this)" onmouseover="Button_OnMouseOver(this)" onmouseout="Button_OnMouseOut(this)" hidefocus="true" style="cursor:hand;background-color:#FFCC99;border-color:#FFCC99;font-size:14pt;font-weight:bold;">
+			  
+						</div></td>
+						<td nowrap="nowrap" width="100%"></td>
+					</tr>
+				</tbody></table>
+				
+</div></td>
+			</tr>
+		</tbody></table>
+		
+                    </td>
+	</tr>
+</tbody></table>
+
+		</td></tr></tbody></table>
+        
+
+<script language="javascript"><!--
+    document.bgColor="#ffffff"
+//--></script></form>
+    
+
+</body></html>
