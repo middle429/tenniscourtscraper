@@ -6,7 +6,8 @@
 - 一覧ページ (`docs/index.html`) を生成
 - 前回から **新しく空いた枠** を Discord に通知
 
-します。GitHub Actions で 30 分ごとに自動実行します。
+します。この PC の Windows タスクスケジューラで 30 分ごとに実行し、結果を GitHub に push して GitHub Pages で公開します。
+(予約サイトが GitHub Actions の実行環境からの接続を受け付けないため、取得はローカルで行います)
 
 対象: 臨海第１庭球場・臨海第２庭球場(市原緑地運動公園)、八幡庭球場、御影台庭球場、ちはら台庭球場、堂坂庭球場
 
@@ -18,25 +19,37 @@
 | `notifier.py` | 前回との差分検出と Discord 通知 |
 | `render.py` | 一覧 HTML の生成 |
 | `main.py` | 上記をまとめて実行し `data/state.json` と `docs/index.html` を更新 |
-| `.github/workflows/scrape.yml` | 30 分ごとの定時実行と結果のコミット |
+| `run.ps1` | タスクスケジューラから呼ぶ実行スクリプト(取得 → コミット → push、ログは `logs/run.log`) |
+| `.github/workflows/scrape.yml` | 手動実行用(GitHub 上からはサイトに接続できないため定時実行は無効) |
 
 通知のルール:
 - 初回実行時は通知しません(基準データの作成のみ)
 - 前回すでに申込期間内だった日で、「×」から「○」に変わった枠だけ通知します
   (表示期間に新しく入った日や、受付開始直後の日は一斉通知しません)
 
-## セットアップ (GitHub Actions)
+## セットアップ
+
+公開ページ: https://middle429.github.io/tenniscourtscraper/ (GitHub Pages、`main` ブランチの `/docs`)
 
 1. **Discord Webhook を作成**: 通知したいサーバーのチャンネル設定 → 連携サービス → ウェブフック → 新しいウェブフック → URL をコピー
-2. **GitHub にリポジトリを作成** して、このフォルダを push
-3. リポジトリの **Settings → Secrets and variables → Actions**
-   - Secrets に `DISCORD_WEBHOOK_URL` = 1 の URL
-   - Variables に `PAGE_URL` = 一覧ページの URL (例: `https://<ユーザー名>.github.io/<リポジトリ名>/`。通知に添えるリンク。任意)
-4. **Settings → Pages** で Source を「Deploy from a branch」、Branch を `main` / `/docs` に設定
-5. **Actions** タブで `scrape` ワークフローを有効化し、「Run workflow」で 1 回手動実行して動作確認
+2. **Webhook URL をユーザー環境変数に登録** (PowerShell で実行。登録後にサインインし直すと確実に反映されます)
 
-> GitHub Pages を無料プランで使う場合、リポジトリは public である必要があります。
-> 取得するのは公開されている空き状況だけですが、気になる場合は private にして一覧ページは使わず通知だけ利用してください。
+   ```powershell
+   [Environment]::SetEnvironmentVariable("DISCORD_WEBHOOK_URL", "<コピーしたURL>", "User")
+   ```
+
+3. **タスクスケジューラに登録** (30 分ごと、ログオン中のみ実行)
+
+   ```powershell
+   $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\cmonb\tenniscourtscraper\run.ps1"
+   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 30)
+   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew
+   Register-ScheduledTask -TaskName "TennisCourtWatcher" -Action $action -Trigger $trigger -Settings $settings
+   ```
+
+   停止するとき: `Unregister-ScheduledTask -TaskName "TennisCourtWatcher"`
+
+PC がスリープ・シャットダウン中は実行されません(復帰後に 1 回実行されます)。
 
 ## ローカルで実行
 
@@ -58,5 +71,4 @@ python -m venv .venv
 ## 注意
 
 - サイトへの負荷を抑えるため、実行間隔は 30 分にしています。1 回の実行は数秒で終わります。
-- GitHub の混雑状況によっては、定時実行が数分から十数分遅れることがあります。
-- サイトの画面構成が変わると取得に失敗します。その場合は Actions の実行が失敗(赤)になります。
+- サイトの画面構成が変わると取得に失敗します。その場合は `logs/run.log` に `ERROR` が記録され、一覧ページの最終更新時刻が止まります。

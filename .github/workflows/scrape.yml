@@ -1,8 +1,8 @@
 name: scrape
 
+# 予約サイトが GitHub の実行環境からの接続を受け付けないため、定時実行は
+# ローカル PC のタスクスケジューラ(run.ps1)で行う。ここは手動実行用に残す。
 on:
-  schedule:
-    - cron: "*/30 * * * *"  # 30分ごと(GitHub の混雑で数分〜十数分遅れることがあります)
   workflow_dispatch:
 
 permissions:
