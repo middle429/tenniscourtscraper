@@ -13,6 +13,7 @@ function Write-Log($message) {
 # DISCORD_WEBHOOK_URL is read from the user environment variable.
 $env:PAGE_URL = "https://middle429.github.io/tenniscourtscraper/"
 $env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8  # decode python output as UTF-8
 
 try {
     git pull --rebase --quiet 2>&1 | Out-Null
