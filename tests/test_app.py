@@ -125,3 +125,31 @@ def test_render_shows_slots_on_same_day_outside_period():
     assert '<td class="open">1面' in html
     assert '<span class="note">期間外</span>' in html
     assert 'colspan="1">期間外</td>' in html
+
+
+def test_watch_dates_and_skip(tmp_path):
+    from datetime import date, datetime
+
+    import main
+
+    path = tmp_path / "watch_dates.txt"
+    path.write_text("2026-12-13\nbad\n\n", encoding="utf-8")
+    watch = main.load_watch_dates(path)
+    assert watch == {date(2026, 12, 13)}
+    assert main.focus_active(watch, date(2026, 12, 8))
+    assert not main.focus_active(watch, date(2026, 12, 6))  # まだ 1 週間の範囲外
+    assert not main.focus_active(watch, date(2026, 12, 14))  # 過ぎた日
+
+    prev = {"fetched_at": "2026-12-08T08:06:00+09:00"}
+    soon = datetime.fromisoformat("2026-12-08T08:21:00+09:00")
+    later = datetime.fromisoformat("2026-12-08T08:36:00+09:00")
+    assert main.should_skip(prev, False, soon)
+    assert not main.should_skip(prev, False, later)
+    assert not main.should_skip(prev, True, soon)
+    assert not main.should_skip(None, False, soon)
+
+
+def test_render_marks_watch_dates():
+    curr = _state({"2026-12-08": "×", "2026-12-09": "×"}, [])
+    html = render.render(curr, {"2026-12-09"})
+    assert "★12/9(水)" in html and "★12/8" not in html

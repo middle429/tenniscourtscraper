@@ -49,7 +49,7 @@ def _short_court(court: str) -> str:
     return court.replace("コート", "")
 
 
-def render(state: dict) -> str:
+def render(state: dict, watch: set[str] = frozenset()) -> str:
     fetched = datetime.fromisoformat(state["fetched_at"])
     slots_by_fac: dict[str, list[dict]] = {}
     for s in state["slots"]:
@@ -71,6 +71,8 @@ def render(state: dict) -> str:
         rows = []
         for d, day_status in f["days"].items():
             label, cls = _date_label(d)
+            if d in watch:
+                label = "★" + label
             tds = []
             if day_status == "－" and d in slot_days:  # 期間外でも時間帯別の状況が取れた日(当日など)
                 label += '<span class="note">期間外</span>'
@@ -109,7 +111,7 @@ def render(state: dict) -> str:
 <a href="https://www2.pf489.com/ichihara/web/">予約サイトを開く</a></p>
 <nav>{"".join(nav)}</nav>
 {"".join(sections)}
-<p class="legend">緑のマスは空きあり（面数と空いているコート名）。「満」はその日の空きなし、「期間外」は申込期間外です（当日などで空きが表示される場合は、窓口・電話での予約になることがあります）。
+<p class="legend">緑のマスは空きあり（面数と空いているコート名）。「満」はその日の空きなし、★は重点監視日（15分おきに確認）、「期間外」は申込期間外です（当日などで空きが表示される場合は、窓口・電話での予約になることがあります）。
 予約が完了するまでの間に他の利用者に予約される場合があります。</p>
 </main></body></html>
 """

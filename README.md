@@ -6,7 +6,7 @@
 - 一覧ページ (`docs/index.html`) を生成
 - 前回から **新しく空いた枠** を Discord に通知
 
-します。この PC の Windows タスクスケジューラで 30 分ごとに実行し、結果を GitHub に push して GitHub Pages で公開します。
+します。この PC の Windows タスクスケジューラで 30 分ごと(重点監視日は 15 分ごと)に実行し、結果を GitHub に push して GitHub Pages で公開します。
 (予約サイトが GitHub Actions の実行環境からの接続を受け付けないため、取得はローカルで行います)
 
 対象: 臨海第１庭球場・臨海第２庭球場(市原緑地運動公園)、八幡庭球場、御影台庭球場、ちはら台庭球場、堂坂庭球場、
@@ -20,6 +20,7 @@
 | `notifier.py` | 前回との差分検出と Discord 通知 |
 | `render.py` | 一覧 HTML の生成 |
 | `main.py` | 上記をまとめて実行し `data/state.json` と `docs/index.html` を更新 |
+| `watch_ui.py` | 重点監視日を設定するウィンドウ(保存先は `watch_dates.txt`、Git 管理外) |
 | `run.ps1` | タスクスケジューラから呼ぶ実行スクリプト(取得 → コミット → push、ログは `logs/run.log`) |
 | `.github/workflows/scrape.yml` | 手動実行用(GitHub 上からはサイトに接続できないため定時実行は無効) |
 
@@ -39,18 +40,34 @@
    [Environment]::SetEnvironmentVariable("DISCORD_WEBHOOK_URL", "<コピーしたURL>", "User")
    ```
 
-3. **タスクスケジューラに登録** (30 分ごと、ログオン中のみ実行)
+3. **タスクスケジューラに登録** (15 分ごとに起動、ログオン中のみ実行。重点監視日がないときは約 30 分おきに取得)
 
    ```powershell
    $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\cmonb\tenniscourtscraper\run.ps1"
-   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 30)
+   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 15)
    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew
-   Register-ScheduledTask -TaskName "TennisCourtWatcher" -Action $action -Trigger $trigger -Settings $settings
+   Register-ScheduledTask -TaskName "TennisCourtWatcher" -Action $action -Trigger $trigger -Settings $settings -Force
    ```
 
    停止するとき: `Unregister-ScheduledTask -TaskName "TennisCourtWatcher"`
 
+4. **重点監視日の設定画面のショートカットをデスクトップに作成**
+
+   ```powershell
+   $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\テニスコート重点監視日.lnk")
+   $s.TargetPath = "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe"
+   $s.Arguments = "watch_ui.py"
+   $s.WorkingDirectory = "C:\Users\cmonb\tenniscourtscraper"
+   $s.Save()
+   ```
+
 PC がスリープ・シャットダウン中は実行されません(復帰後に 1 回実行されます)。
+
+## 重点監視日
+
+デスクトップの「テニスコート重点監視日」を開き、確認したい日にチェックして「保存」します。
+その日が 1 週間以内(予約サイトの表示範囲)に入ると 15 分おきに取得し、一覧ページの日付に ★ が付きます。
+過ぎた日付は次に保存したときに自動で消えます。
 
 ## ローカルで実行
 
