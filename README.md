@@ -20,7 +20,8 @@
 | `notifier.py` | 前回との差分検出と Discord 通知 |
 | `render.py` | 一覧 HTML の生成 |
 | `main.py` | 上記をまとめて実行し `data/state.json` と `docs/index.html` を更新 |
-| `watch_ui.py` | 重点監視日を設定するウィンドウ(保存先は `watch_dates.txt`、Git 管理外) |
+| `watch_ui.py` | 重点監視日を設定するウィンドウ(保存先は `watch_dates.txt`、Git 管理外)。「空き状況を見る」で一覧ページを開く |
+| `tools/make_icon.py` | ショートカット用のテニスボールアイコン(`assets/`)を生成 |
 | `run.ps1` | タスクスケジューラから呼ぶ実行スクリプト(取得 → コミット → push、ログは `logs/run.log`) |
 | `.github/workflows/scrape.yml` | 手動実行用(GitHub 上からはサイトに接続できないため定時実行は無効) |
 
@@ -58,6 +59,7 @@
    $s.TargetPath = "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe"
    $s.Arguments = "watch_ui.py"
    $s.WorkingDirectory = "C:\Users\cmonb\tenniscourtscraper"
+   $s.IconLocation = "C:\Users\cmonb\tenniscourtscraper\assets\tennis_ball.ico"
    $s.Save()
    ```
 

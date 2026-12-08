@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import tkinter as tk
+import webbrowser
 from datetime import date, datetime, timedelta
 
-from main import WATCH_PATH, WINDOW_DAYS, load_watch_dates
+from main import HTML_PATH, ROOT, WATCH_PATH, WINDOW_DAYS, load_watch_dates
 from scraper import JST
 
 SHOW_DAYS = 14
+ICON_PATH = ROOT / "assets" / "tennis_ball.png"
 WEEKDAYS = "月火水木金土日"
 
 
@@ -26,6 +28,8 @@ def main() -> None:
     root = tk.Tk()
     root.title("重点監視日の設定")
     root.resizable(False, False)
+    if ICON_PATH.exists():
+        root.iconphoto(True, tk.PhotoImage(file=str(ICON_PATH)))
     frame = tk.Frame(root, padx=16, pady=12)
     frame.pack()
 
@@ -58,9 +62,13 @@ def main() -> None:
         status.config(text="保存しました: " + ("、".join(f"{d.month}/{d.day}" for d in kept) or "なし"))
 
     buttons = tk.Frame(frame)
-    buttons.pack(anchor="e", pady=(8, 0))
-    tk.Button(buttons, text="保存", width=10, command=on_save).pack(side="left", padx=4)
-    tk.Button(buttons, text="閉じる", width=10, command=root.destroy).pack(side="left")
+    buttons.pack(fill="x", pady=(8, 0))
+    # 一覧ページ(最新の取得結果)をブラウザで開く
+    tk.Button(buttons, text="空き状況を見る", width=14, command=lambda: webbrowser.open(HTML_PATH.as_uri())).pack(
+        side="left"
+    )
+    tk.Button(buttons, text="閉じる", width=10, command=root.destroy).pack(side="right")
+    tk.Button(buttons, text="保存", width=10, command=on_save).pack(side="right", padx=4)
     root.mainloop()
 
 
