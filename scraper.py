@@ -7,25 +7,31 @@ from playwright.sync_api import Page, sync_playwright
 
 JST = timezone(timedelta(hours=9))
 TOP_URL = "https://www2.pf489.com/ichihara/web/"
-CATEGORY = "スポーツ施設"
-# 庭球場を持つ公園(施設選択画面のボタン名)
-PARKS = ["市原緑地運動公園", "八幡公園", "御影台公園", "ちはら台公園", "堂坂公園"]
-ROOM_KEYWORD = "庭球"
+# テニスコートを持つ施設(カテゴリ → 施設選択画面のボタン名)
+TARGETS = {
+    "スポーツ施設": [
+        "市原緑地運動公園", "八幡公園", "御影台公園", "ちはら台公園", "堂坂公園",
+        "南総運動広場", "姉崎運動広場", "三和運動広場", "市津運動広場",
+    ],
+    "総合公園・文化の森・高滝湖畔公園": ["高滝湖畔公園"],
+}
+ROOM_KEYWORDS = ["庭球", "テニス"]
 MAX_SELECT = 20  # サイト側の一度に選択できる上限
 FORWARD = "input[name='ucPCFooter$btnForward']"
 BACK = "input[name='ucPCFooter$btnBack']"
 
 # 施設別空き状況(日単位)の表を読む
 PARSE_DAILY_JS = r"""
-(keyword) => {
+(keywords) => {
   const clean = s => (s || '').replace(/ /g, ' ').trim();
   const out = [];
   document.querySelectorAll('table[id$="_dgTable"]').forEach(t => {
     const prefix = t.id.replace(/_dgTable$/, '');
     const park = clean(document.getElementById(prefix + '_lnkShisetsu')?.textContent);
     t.querySelectorAll('tr').forEach(tr => {
-      const name = clean(tr.querySelector('span[id$="_lblShitsujou"]')?.textContent);
-      if (!name || !name.includes(keyword)) return;
+      let name = clean(tr.querySelector('span[id$="_lblShitsujou"]')?.textContent);
+      if (!name || !keywords.some(k => name.includes(k))) return;
+      if (name.startsWith('テニス')) name = park + name;  // 例: 高滝湖畔公園の「テニスコート」
       const days = [];
       tr.querySelectorAll('[id]').forEach(el => {
         const m = el.id.match(/_[bl](\d{4})(\d{2})(\d{2})$/);
@@ -46,7 +52,8 @@ PARSE_SLOTS_JS = r"""
   document.querySelectorAll('table[id$="_dgTable"]').forEach(t => {
     const prefix = t.id.replace(/_dgTable$/, '');
     const park = clean(document.getElementById(prefix + '_lnkShisetsu')?.textContent);
-    const facility = clean(document.getElementById(prefix + '_lblShitsujou')?.textContent);
+    let facility = clean(document.getElementById(prefix + '_lblShitsujou')?.textContent);
+    if (facility.startsWith('テニス')) facility = park + facility;
     const rows = [...t.rows];
     const head = [...rows[0].cells].map(c => clean(c.textContent));
     const m = head[0].match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
@@ -71,10 +78,10 @@ def _click(page: Page, selector: str) -> None:
     page.wait_for_load_state()
 
 
-def _open_daily_table(page: Page) -> None:
+def _open_daily_table(page: Page, category: str, parks: list[str]) -> None:
     page.goto(TOP_URL)
-    _click(page, f"input[type=submit][value='{CATEGORY}']")
-    for park in PARKS:
+    _click(page, f"input[type=submit][value='{category}']")
+    for park in parks:
         _click(page, f"input[type=submit][value='{park}']")
     _click(page, FORWARD)
     _click(page, "input[type=submit][value='1週間']")
@@ -107,20 +114,24 @@ def scrape() -> dict:
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
-            page = browser.new_page()
-            page.on("dialog", lambda d: d.dismiss())
-            _open_daily_table(page)
-            facilities = page.evaluate(PARSE_DAILY_JS, ROOM_KEYWORD)
-
-            targets = [d["id"] for f in facilities for d in f["days"] if d["status"] in ("○", "△")]
+            facilities: list[dict] = []
             slots: list[dict] = []
-            for i in range(0, len(targets), MAX_SELECT):
-                _set_selection(page, targets[i : i + MAX_SELECT])
-                _click(page, FORWARD)
-                if "JikantaibetsuAkiJoukyou" not in page.url:
-                    raise RuntimeError(f"時間帯別空き状況ページに到達できませんでした: {page.url}")
-                slots.extend(page.evaluate(PARSE_SLOTS_JS))
-                _click(page, BACK)
+            for category, parks in TARGETS.items():
+                # 同じページで再度トップへ移動すると中断されるため、カテゴリごとに開き直す
+                page = browser.new_page()
+                page.on("dialog", lambda d: d.dismiss())
+                _open_daily_table(page, category, parks)
+                found = page.evaluate(PARSE_DAILY_JS, ROOM_KEYWORDS)
+                facilities.extend(found)
+
+                targets = [d["id"] for f in found for d in f["days"] if d["status"] in ("○", "△")]
+                for i in range(0, len(targets), MAX_SELECT):
+                    _set_selection(page, targets[i : i + MAX_SELECT])
+                    _click(page, FORWARD)
+                    if "JikantaibetsuAkiJoukyou" not in page.url:
+                        raise RuntimeError(f"時間帯別空き状況ページに到達できませんでした: {page.url}")
+                    slots.extend(page.evaluate(PARSE_SLOTS_JS))
+                    _click(page, BACK)
         finally:
             browser.close()
 

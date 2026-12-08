@@ -30,7 +30,7 @@ def _load(page, name):
 
 def test_parse_daily_only_tennis_rows(page):
     _load(page, "shisetsubetsu.html")
-    rows = page.evaluate(scraper.PARSE_DAILY_JS, scraper.ROOM_KEYWORD)
+    rows = page.evaluate(scraper.PARSE_DAILY_JS, scraper.ROOM_KEYWORDS)
     names = [r["name"] for r in rows]
     assert names == ["臨海第１庭球場", "臨海第２庭球場", "八幡庭球場"]
     assert rows[0]["park"] == "市原緑地運動公園"
