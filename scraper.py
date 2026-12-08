@@ -124,7 +124,7 @@ def scrape() -> dict:
                 found = page.evaluate(PARSE_DAILY_JS, ROOM_KEYWORDS)
                 facilities.extend(found)
 
-                targets = [d["id"] for f in found for d in f["days"] if d["status"] in ("○", "△")]
+                targets = [d["id"] for f in found for d in f["days"] if d["status"] in ("○", "△", "－")]
                 for i in range(0, len(targets), MAX_SELECT):
                     _set_selection(page, targets[i : i + MAX_SELECT])
                     _click(page, FORWARD)

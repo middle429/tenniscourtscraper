@@ -34,6 +34,7 @@ th.date{white-space:nowrap;text-align:left;padding-left:8px;width:84px}
 td.open{background:var(--open);color:var(--open-text);font-weight:600}
 td.full{background:var(--full);color:var(--full-text)}
 td .courts{display:block;font-size:.72rem;font-weight:400}
+th .note{display:block;font-size:.7rem;font-weight:400;color:var(--muted)}
 .legend{color:var(--muted);font-size:.8rem;margin-top:8px}
 """
 
@@ -60,6 +61,7 @@ def render(state: dict) -> str:
         slots = slots_by_fac.get(name, [])
         times = list(dict.fromkeys(s["time"] for s in slots))
         courts = list(dict.fromkeys(s["court"] for s in slots))
+        slot_days = {s["date"] for s in slots}
         cell: dict[tuple, list[str]] = {}
         for s in slots:
             if s["status"] == "○":
@@ -70,7 +72,9 @@ def render(state: dict) -> str:
         for d, day_status in f["days"].items():
             label, cls = _date_label(d)
             tds = []
-            if day_status in ("○", "△") and times:
+            if day_status == "－" and d in slot_days:  # 期間外でも時間帯別の状況が取れた日(当日など)
+                label += '<span class="note">期間外</span>'
+            if (day_status in ("○", "△") or d in slot_days) and times:
                 for t in times:
                     free = cell.get((d, t), [])
                     if free:
@@ -105,7 +109,7 @@ def render(state: dict) -> str:
 <a href="https://www2.pf489.com/ichihara/web/">予約サイトを開く</a></p>
 <nav>{"".join(nav)}</nav>
 {"".join(sections)}
-<p class="legend">緑のマスは空きあり（面数と空いているコート名）。「満」はその日の空きなし、「期間外」は申込期間外です。
+<p class="legend">緑のマスは空きあり（面数と空いているコート名）。「満」はその日の空きなし、「期間外」は申込期間外です（当日などで空きが表示される場合は、窓口・電話での予約になることがあります）。
 予約が完了するまでの間に他の利用者に予約される場合があります。</p>
 </main></body></html>
 """

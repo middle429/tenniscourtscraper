@@ -33,6 +33,8 @@ def find_new_openings(prev: dict | None, curr: dict) -> list[dict]:
         for d, status in f["days"].items()
         if status in BOOKABLE_DAY
     }
+    # 期間外(－)でも時間帯別の状況を取得済みの日(当日など)は対象にする
+    watched |= {(s["facility"], s["date"]) for s in prev.get("slots", [])}
     before = _open_keys(prev)
     return [
         s

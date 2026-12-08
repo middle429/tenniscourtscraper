@@ -110,3 +110,18 @@ def test_render_contains_facilities_and_open_cells():
     html = render.render(curr)
     assert html.startswith("<!DOCTYPE html>")
     assert "1面" in html and "満" in html and "12/9(水)" in html
+
+
+def test_detects_opening_on_same_day_outside_period():
+    prev = _state({"2026-12-08": "－"}, [("2026-12-08", "9:00～11:00", "Ａコート", "×")])
+    curr = _state({"2026-12-08": "－"}, [("2026-12-08", "9:00～11:00", "Ａコート", "○")])
+    assert len(notifier.find_new_openings(prev, curr)) == 1
+
+
+def test_render_shows_slots_on_same_day_outside_period():
+    curr = _state({"2026-12-08": "－", "2026-12-09": "－"},
+                  [("2026-12-08", "9:00～11:00", "Ａコート", "○")])
+    html = render.render(curr)
+    assert '<td class="open">1面' in html
+    assert '<span class="note">期間外</span>' in html
+    assert 'colspan="1">期間外</td>' in html
