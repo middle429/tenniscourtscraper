@@ -22,7 +22,8 @@
 | `main.py` | 上記をまとめて実行し `data/state.json` と `docs/index.html` を更新 |
 | `watch_ui.py` | 重点監視日を設定するウィンドウ(保存先は `watch_dates.txt`、Git 管理外)。「空き状況を見る」で一覧ページを開く |
 | `tools/make_icon.py` | ショートカット用のテニスボールアイコン(`assets/`)を生成 |
-| `run.ps1` | タスクスケジューラから呼ぶ実行スクリプト(取得 → コミット → push、ログは `logs/run.log`) |
+| `run.ps1` | 定時実行の本体(取得 → コミット → push、ログは `logs/run.log`) |
+| `run_hidden.pyw` | タスクスケジューラから呼ぶ起動用。`run.ps1` をウィンドウを出さずに実行 |
 | `.github/workflows/scrape.yml` | 手動実行用(GitHub 上からはサイトに接続できないため定時実行は無効) |
 
 通知のルール:
@@ -44,7 +45,7 @@
 3. **タスクスケジューラに登録** (15 分ごとに起動、ログオン中のみ実行。重点監視日がないときは約 30 分おきに取得)
 
    ```powershell
-   $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\cmonb\tenniscourtscraper\run.ps1"
+   $action = New-ScheduledTaskAction -Execute "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe" -Argument "C:\Users\cmonb\tenniscourtscraper\run_hidden.pyw"
    $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 15)
    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew
    Register-ScheduledTask -TaskName "TennisCourtWatcher" -Action $action -Trigger $trigger -Settings $settings -Force
