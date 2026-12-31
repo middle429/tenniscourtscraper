@@ -4,3 +4,4 @@ __pycache__/
 .ruff_cache/
 logs/
 watch_dates.txt
+app_settings.json

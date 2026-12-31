@@ -1,4 +1,10 @@
+import json
 import sys
+import threading
+import urllib.error
+import urllib.request
+from datetime import date, datetime, timedelta
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 import pytest
@@ -7,6 +13,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import app
+import main
 import notifier
 import render
 import scraper
@@ -127,11 +135,7 @@ def test_render_shows_slots_on_same_day_outside_period():
     assert 'colspan="1">期間外</td>' in html
 
 
-def test_watch_dates_and_skip(tmp_path):
-    from datetime import date, datetime
-
-    import main
-
+def test_watch_dates(tmp_path):
     path = tmp_path / "watch_dates.txt"
     path.write_text("2026-12-13\nbad\n\n", encoding="utf-8")
     watch = main.load_watch_dates(path)
@@ -140,13 +144,78 @@ def test_watch_dates_and_skip(tmp_path):
     assert not main.focus_active(watch, date(2026, 12, 6))  # まだ 1 週間の範囲外
     assert not main.focus_active(watch, date(2026, 12, 14))  # 過ぎた日
 
-    prev = {"fetched_at": "2026-12-08T08:06:00+09:00"}
-    soon = datetime.fromisoformat("2026-12-08T08:21:00+09:00")
-    later = datetime.fromisoformat("2026-12-08T08:36:00+09:00")
-    assert main.should_skip(prev, False, soon)
-    assert not main.should_skip(prev, False, later)
-    assert not main.should_skip(prev, True, soon)
-    assert not main.should_skip(None, False, soon)
+    main.save_watch_dates(watch | {date(2026, 12, 1)}, date(2026, 12, 8), path)
+    assert main.load_watch_dates(path) == watch
+
+
+NOW = datetime.fromisoformat("2026-12-08T09:00:00+09:00")
+
+
+@pytest.fixture
+def monitor(tmp_path, monkeypatch):
+    monkeypatch.setattr(app, "load_watch_dates", set)
+    monkeypatch.setattr(app, "log", lambda message: None)
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"fetched_at": NOW.isoformat(), "facilities": [], "slots": []}), encoding="utf-8")
+    calls = []
+    m = app.Monitor(check=lambda: calls.append(1) or True, settings_path=tmp_path / "s.json", state_path=state)
+    m.calls = calls
+    return m
+
+
+def test_monitor_interval(monitor, monkeypatch):
+    assert not monitor.step(NOW + timedelta(minutes=29))
+    assert monitor.step(NOW + timedelta(minutes=30))
+    assert not monitor.step(NOW + timedelta(minutes=46))
+    monkeypatch.setattr(app, "load_watch_dates", lambda: {date(2026, 12, 10)})
+    assert monitor.step(NOW + timedelta(minutes=46))
+
+
+def test_monitor_stop_is_remembered(monitor):
+    monitor.set_enabled(False)
+    assert not monitor.step(NOW + timedelta(hours=5))
+    monitor.request_check()  # 停止中でも「今すぐ確認」はできる
+    assert monitor.step(NOW + timedelta(hours=5))
+    assert len(monitor.calls) == 1
+    assert not app.Monitor(settings_path=monitor.settings_path, state_path=monitor.state_path).enabled
+
+
+def test_monitor_continues_after_failure(monitor):
+    def broken():
+        raise OSError("x")
+
+    monitor.check = broken
+    assert monitor.step(NOW + timedelta(minutes=30)) and monitor.failed
+    monitor.check = lambda: True
+    assert not monitor.step(NOW + timedelta(minutes=31))
+    assert monitor.step(NOW + timedelta(minutes=60)) and not monitor.failed
+
+
+def test_server_rejects_other_sites(monitor):
+    server = app.Server(("127.0.0.1", 0), BaseHTTPRequestHandler)
+    port = server.server_address[1]
+    server.RequestHandlerClass = app.make_handler(monitor, port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def post(**headers):
+        req = urllib.request.Request(f"http://127.0.0.1:{port}/api/enabled", data=b'{"enabled": false}',
+                                     headers={"Content-Type": "application/json", **headers})
+        try:
+            with urllib.request.urlopen(req) as res:
+                return res.status
+        except urllib.error.HTTPError as e:
+            return e.code
+
+    try:
+        assert post(Origin="https://example.com") == 403
+        assert post(Host="example.com") == 403
+        assert post(**{"Content-Type": "text/plain"}) == 403
+        assert monitor.enabled
+        assert post(Origin=f"http://127.0.0.1:{port}") == 200
+        assert not monitor.enabled
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def test_render_marks_watch_dates():

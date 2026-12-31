@@ -6,7 +6,7 @@
 - 一覧ページ (`docs/index.html`) を生成
 - 前回から **新しく空いた枠** を Discord に通知
 
-します。この PC の Windows タスクスケジューラで 30 分ごと(重点監視日は 15 分ごと)に実行し、結果を GitHub に push して GitHub Pages で公開します。
+します。この PC で常駐アプリが 30 分ごと(重点監視日は 15 分ごと)に実行し、結果を GitHub に push して GitHub Pages で公開します。
 (予約サイトが GitHub Actions の実行環境からの接続を受け付けないため、取得はローカルで行います)
 
 対象: 臨海第１庭球場・臨海第２庭球場(市原緑地運動公園)、八幡庭球場、御影台庭球場、ちはら台庭球場、堂坂庭球場、
@@ -20,10 +20,10 @@
 | `notifier.py` | 前回との差分検出と Discord 通知 |
 | `render.py` | 一覧 HTML の生成 |
 | `main.py` | 上記をまとめて実行し `data/state.json` と `docs/index.html` を更新 |
-| `watch_ui.py` | 重点監視日を設定するウィンドウ(保存先は `watch_dates.txt`、Git 管理外)。「空き状況を見る」で一覧ページを開く |
+| `app.py` | 常駐アプリ。停止するまで定期確認を続け、操作画面を `http://127.0.0.1:8765/` で表示(この PC からのみ) |
+| `ui.html` | 操作画面 |
 | `tools/make_icon.py` | ショートカット用のテニスボールアイコン(`assets/`)を生成 |
-| `run.ps1` | 定時実行の本体(取得 → コミット → push、ログは `logs/run.log`) |
-| `run_hidden.pyw` | タスクスケジューラから呼ぶ起動用。`run.ps1` をウィンドウを出さずに実行 |
+| `run.ps1` | `app.py` から呼ぶ 1 回分の確認(取得 → コミット → push、ログは `logs/run.log`) |
 | `.github/workflows/scrape.yml` | 手動実行用(GitHub 上からはサイトに接続できないため定時実行は無効) |
 
 通知のルール:
@@ -42,35 +42,39 @@
    [Environment]::SetEnvironmentVariable("DISCORD_WEBHOOK_URL", "<コピーしたURL>", "User")
    ```
 
-3. **タスクスケジューラに登録** (15 分ごとに起動、ログオン中のみ実行。重点監視日がないときは約 30 分おきに取得)
+3. **常駐アプリをタスクスケジューラに登録して起動** (サインイン後 5 分以内に自動で起動し、落ちたときも 5 分以内に起動し直します)
 
    ```powershell
-   $action = New-ScheduledTaskAction -Execute "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe" -Argument "C:\Users\cmonb\tenniscourtscraper\run_hidden.pyw"
-   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 15)
-   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -MultipleInstances IgnoreNew
+   $action = New-ScheduledTaskAction -Execute "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe" -Argument "C:\Users\cmonb\tenniscourtscraper\app.py"
+   $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
+   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Seconds 0) -MultipleInstances IgnoreNew
    Register-ScheduledTask -TaskName "TennisCourtWatcher" -Action $action -Trigger $trigger -Settings $settings -Force
+   Start-ScheduledTask -TaskName "TennisCourtWatcher"
    ```
 
-   停止するとき: `Unregister-ScheduledTask -TaskName "TennisCourtWatcher"`
+   アプリごと使うのをやめるとき: `Stop-ScheduledTask -TaskName "TennisCourtWatcher"; Unregister-ScheduledTask -TaskName "TennisCourtWatcher"`
 
-4. **重点監視日の設定画面のショートカットをデスクトップに作成**
+4. **操作画面のショートカットをデスクトップに作成**
 
    ```powershell
-   $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\テニスコート重点監視日.lnk")
+   $s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\市原市テニスコート空き監視.lnk")
    $s.TargetPath = "C:\Users\cmonb\tenniscourtscraper\.venv\Scripts\pythonw.exe"
-   $s.Arguments = "watch_ui.py"
+   $s.Arguments = "app.py --open"
    $s.WorkingDirectory = "C:\Users\cmonb\tenniscourtscraper"
    $s.IconLocation = "C:\Users\cmonb\tenniscourtscraper\assets\tennis_ball.ico"
    $s.Save()
    ```
 
-PC がスリープ・シャットダウン中は実行されません(復帰後に 1 回実行されます)。
+## 使い方
 
-## 重点監視日
+デスクトップの「市原市テニスコート空き監視」を開くと、操作画面がブラウザに表示されます。
 
-デスクトップの「テニスコート重点監視日」を開き、確認したい日にチェックして「保存」します。
-その日が 1 週間以内(予約サイトの表示範囲)に入ると 15 分おきに取得し、一覧ページの日付に ★ が付きます。
-過ぎた日付は次に保存したときに自動で消えます。
+- **監視を開始 / 停止する**: 停止するまで、画面を閉じても監視を続けます。状態は記憶され、PC の再起動後も引き継ぎます。
+- **今すぐ確認**: 次の時刻を待たずに確認します(停止中でも使えます)。
+- **日付**: 選んだ日の空きを、全施設まとめて表示します。
+- **重点監視**: その日が 1 週間以内(予約サイトの表示範囲)にある間、15 分おきに確認します。公開ページの日付にも ★ が付きます。
+
+PC のスリープ・シャットダウン中とサインアウト中は確認できません(復帰後に再開します)。
 
 ## ローカルで実行
 
@@ -91,5 +95,5 @@ python -m venv .venv
 
 ## 注意
 
-- サイトへの負荷を抑えるため、実行間隔は 30 分にしています。1 回の実行は数秒で終わります。
-- サイトの画面構成が変わると取得に失敗します。その場合は `logs/run.log` に `ERROR` が記録され、一覧ページの最終更新時刻が止まります。
+- サイトへの負荷を抑えるため、実行間隔は 30 分(重点監視日は 15 分)にしています。1 回の実行は数秒で終わります。
+- サイトの画面構成が変わると取得に失敗します。その場合は操作画面に表示され、`logs/run.log` に `ERROR` が記録され、一覧ページの最終更新時刻が止まります。

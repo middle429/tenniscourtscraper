@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>市原市テニスコート空き監視</title>
+<link rel="icon" href="/icon.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#5d6472;--line:#e3e6eb;--hover:#eef0f3;
+--open:#d9f2e3;--open-text:#0f6b3a;--sel:#e6effe;--accent:#2563eb;--sun:#c81e1e;--warn:#fdf0d0;--warn-text:#7a4a00;--star:#b26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--text:#e6e8eb;--muted:#a3aab5;--line:#30353d;--hover:#282c33;
+--open:#163b28;--open-text:#7ee0a7;--sel:#1b2c4d;--accent:#7aa7ff;--sun:#ff8a8a;--warn:#3d2f10;--warn-text:#f4cc7a;--star:#f0b03f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Yu Gothic UI","Hiragino Sans",sans-serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header img{width:28px;height:28px}
+h1{font-size:1.2rem;margin:0}
+h2{font-size:1.15rem;margin:0;flex:1;min-width:180px}
+button{font:inherit;font-size:.92rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--hover)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+a{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.status.on{background:var(--open);border-color:transparent}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--muted)}
+.on .dot{background:var(--open-text)}
+.status .text{flex:1;min-width:220px}
+.status strong{font-size:1.1rem}
+.sub{font-size:.88rem;color:var(--muted)}
+.on .sub{color:var(--text)}
+.notice{background:var(--warn);color:var(--warn-text);border-radius:12px;padding:10px 16px;margin-top:10px;font-size:.92rem}
+.days{display:grid;grid-template-columns:repeat(7,minmax(74px,1fr));gap:8px;margin-top:16px;overflow-x:auto;padding:4px}
+.day{padding:8px 4px;text-align:center;line-height:1.5}
+.day[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--sel)}
+.day span{display:block}
+.day .count{font-weight:600;color:var(--open-text)}
+.day .none{color:var(--muted)}
+.day .mark{font-size:.78rem;color:var(--star);min-height:1.2em}
+.sat{color:var(--accent)}.sun{color:var(--sun)}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.scroll{overflow-x:auto;margin-top:10px}
+table{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed;font-size:.92rem}
+th{font-weight:400;color:var(--muted);padding:8px 2px}
+th[scope=row]{color:var(--text);font-weight:600;text-align:left}
+thead th:first-child{width:130px;text-align:left}
+tbody tr{border-top:1px solid var(--line)}
+td{padding:4px;text-align:center;color:var(--muted)}
+.open{background:var(--open);color:var(--open-text);border-radius:8px;padding:5px 2px}
+.open b{display:block}
+.open small{font-size:.78rem;letter-spacing:.08em}
+.rest{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:24px 0;margin:0}
+footer{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:16px;font-size:.9rem;color:var(--muted)}
+footer span{flex:1;min-width:220px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/icon.png" alt=""><h1>市原市テニスコート空き監視</h1></header>
+<div class="status" id="status">
+  <span class="dot" aria-hidden="true"></span>
+  <div class="text"><strong id="state" aria-live="polite">読み込み中</strong><div class="sub" id="sub"></div></div>
+  <button id="check">今すぐ確認</button>
+  <button id="toggle" hidden></button>
+</div>
+<div class="notice" id="notice" role="alert" hidden></div>
+<div class="days" id="days" role="group" aria-label="日付を選ぶ"></div>
+<section class="card" id="detail" hidden>
+  <div class="head"><h2 id="title"></h2><button id="star"></button></div>
+  <div id="body"></div>
+</section>
+<footer><span id="notify"></span>
+<a href="https://middle429.github.io/tenniscourtscraper/" target="_blank" rel="noopener">スマホ用の一覧ページ</a>
+<a href="https://www2.pf489.com/ichihara/web/" target="_blank" rel="noopener">予約サイトを開く</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const WEEK = '日月火水木金土';
+let data = null, selected = null, drawn = '', lost = false;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const shortName = n => n.replace(/庭球場$|テニスコート$/, '');
+const minutes = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const range = t => t.split('～');
+function dayInfo(iso) {
+  const [y, m, d] = iso.split('-').map(Number), w = new Date(y, m - 1, d).getDay();
+  return {label: `${m}/${d}(${WEEK[w]})`, cls: w === 6 ? 'sat' : w === 0 ? 'sun' : ''};
+}
+function clock(iso) {
+  const day = iso.slice(0, 10);
+  return (day === data.now.slice(0, 10) ? '' : dayInfo(day).label + ' ') + iso.slice(11, 16).replace(/^0/, '');
+}
+function openSlots(day) {
+  const today = data.now.slice(0, 10), now = minutes(data.now.slice(11, 16));
+  return data.open_slots.filter(s => s.date === day && (day !== today || minutes(range(s.time)[1]) > now));
+}
+function closedLabel(statuses) {
+  if (statuses.every(s => s === '休館')) return '休館';
+  if (statuses.every(s => s === '－')) return '期間外';
+  return '空きなし';
+}
+
+function drawStatus() {
+  $('status').classList.toggle('on', data.enabled && !lost);
+  $('state').textContent = lost ? 'アプリに接続できません' : data.running ? '確認しています…' : data.enabled ? '監視中' : '停止中';
+  const last = data.last_checked ? `最終確認 ${clock(data.last_checked)}` : 'まだ確認していません';
+  $('sub').textContent = lost ? 'デスクトップのアイコンから開き直してください'
+    : !data.enabled ? `${last}　開始するまで、自動の確認と通知はしません`
+    : data.running ? last
+    : `${last}　次回 ${data.next_check <= data.now ? 'まもなく' : clock(data.next_check) + 'ごろ'}`;
+  $('toggle').hidden = $('check').hidden = lost;
+  $('toggle').textContent = data.enabled ? '停止する' : '監視を開始';
+  $('toggle').className = data.enabled ? '' : 'primary';
+  const notes = [];
+  if (data.failed) notes.push('前回の確認に失敗しました。' + (data.enabled ? '次の時刻にもう一度確認します。' : '「今すぐ確認」でやり直せます。'));
+  if (!data.webhook) notes.push('Discord の通知先が設定されていないため、空きが出ても通知されません。');
+  $('notice').hidden = lost || !notes.length;
+  if ($('notice').textContent !== notes.join(' ')) $('notice').textContent = notes.join(' ');
+  $('notify').textContent = data.webhook ? '新しい空きは Discord に通知します。この画面を閉じても監視は続きます。' : 'この画面を閉じても監視は続きます。';
+}
+
+function drawTable(day) {
+  const slots = openSlots(day);
+  const times = [...new Set(slots.map(s => s.time))].sort((a, b) => minutes(range(a)[0]) - minutes(range(b)[0]));
+  const names = data.facilities.map(f => f.name);
+  const has = names.filter(n => slots.some(s => s.facility === n));
+  const rest = {};
+  data.facilities.filter(f => !has.includes(f.name)).forEach(f => {
+    (rest[closedLabel([f.days[day] ?? ''])] ??= []).push(shortName(f.name));
+  });
+  if (!has.length) {
+    const only = Object.keys(rest).length === 1 ? Object.keys(rest)[0] : '空きなし';
+    return `<p class="empty">${only === '休館' ? 'この日は全施設が休館です' : 'この日に空いているコートはありません'}</p>`;
+  }
+  const hour = t => range(t).map(x => x.replace(/:00$/, '')).join('–') + '時';
+  const cell = (n, t) => {
+    const c = slots.filter(s => s.facility === n && s.time === t).map(s => s.court.normalize('NFKC').replace('コート', ''));
+    return c.length ? `<td><div class="open"><b>${c.length}面</b><small>${esc(c.join(' '))}</small></div></td>` : '<td aria-label="空きなし">–</td>';
+  };
+  const sameDay = data.facilities.some(f => has.includes(f.name) && f.days[day] === '－');
+  return `<div class="scroll"><table><thead><tr><th scope="col">施設</th>${times.map(t => `<th scope="col">${esc(hour(t))}</th>`).join('')}</tr></thead><tbody>`
+    + has.map(n => `<tr><th scope="row">${esc(shortName(n))}</th>${times.map(t => cell(n, t)).join('')}</tr>`).join('')
+    + '</tbody></table></div>'
+    + Object.entries(rest).map(([k, v]) => `<p class="rest">${k}: ${esc(v.join('、'))}</p>`).join('')
+    + (sameDay ? '<p class="rest">この日はネットの申込期間外です。窓口や電話での予約になることがあります。</p>' : '');
+}
+
+function drawDays() {
+  const today = data.now.slice(0, 10);
+  const days = [...new Set(data.facilities.flatMap(f => Object.keys(f.days)))].filter(d => d >= today).sort();
+  if (!days.includes(selected)) selected = days.find(d => openSlots(d).length) ?? days[0] ?? null;
+  const key = JSON.stringify([days, selected, data.watch, data.last_checked, data.now.slice(0, 16)]);
+  if (key === drawn) return;
+  drawn = key;
+  const focused = document.activeElement?.dataset?.day;
+  $('days').innerHTML = days.map(d => {
+    const {label, cls} = dayInfo(d), n = openSlots(d).length;
+    return `<button class="day" data-day="${d}" aria-pressed="${d === selected}"><span class="${cls}">${label}</span>`
+      + (n ? `<span class="count">空き${n}</span>` : `<span class="none">${closedLabel(data.facilities.map(f => f.days[d] ?? ''))}</span>`)
+      + `<span class="mark">${data.watch.includes(d) ? '★重点' : ''}</span></button>`;
+  }).join('');
+  if (focused) $('days').querySelector(`[data-day="${focused}"]`)?.focus();
+  $('detail').hidden = !selected;
+  if (!selected) return;
+  $('title').textContent = `${dayInfo(selected).label} の空き`;
+  $('star').textContent = data.watch.includes(selected) ? '★ 重点監視をやめる' : '☆ 重点監視にする（15分おき）';
+  $('body').innerHTML = drawTable(selected);
+}
+
+function draw() { drawStatus(); drawDays(); }
+
+async function call(path, body) {
+  try {
+    const res = await fetch(path, body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+    lost = false;
+  } catch {
+    lost = true;
+    if (!data) { $('state').textContent = 'アプリに接続できません'; $('sub').textContent = 'デスクトップのアイコンから開き直してください'; return; }
+  }
+  draw();
+}
+
+$('days').onclick = e => { const b = e.target.closest('.day'); if (b) { selected = b.dataset.day; drawDays(); } };
+$('star').onclick = () => call('/api/watch', {date: selected, on: !data.watch.includes(selected)});
+$('toggle').onclick = () => call('/api/enabled', {enabled: !data.enabled});
+$('check').onclick = () => call('/api/check', {});
+call('/api/status');
+setInterval(() => call('/api/status'), 3000);
+</script>
+</body>
+</html>
